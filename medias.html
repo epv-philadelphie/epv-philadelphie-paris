@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Médias - Epv Philadelphie Paris</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+	
+    <!-- Google Fonts - Bookman Old Style (équivalent) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <style>
+        /* EPV ANIMATIONS */
+        @keyframes epvDown {0%{opacity:0;transform:translateY(-24px)}100%{opacity:1;transform:none}}
+        @keyframes epvUp   {0%{opacity:0;transform:translateY(24px)} 100%{opacity:1;transform:none}}
+        .pg-title{animation:epvDown .8s ease both}
+        .pg-sub  {animation:epvUp   .8s .25s ease both}
+        /* Scroll-triggered */
+        .a{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+        .a.al{transform:translateX(-28px)}.a.ar{transform:translateX(28px)}.a.az{transform:scale(.93)}
+        .a.on{opacity:1!important;transform:none!important}
+        .a.t1{transition-delay:.07s}.a.t2{transition-delay:.14s}.a.t3{transition-delay:.21s}
+        .a.t4{transition-delay:.28s}.a.t5{transition-delay:.35s}.a.t6{transition-delay:.42s}
+        .a.t7{transition-delay:.49s}.a.t8{transition-delay:.56s}
+        /* Mobile: hero banner sous la navbar */
+        @media(max-width:991px){
+            .mobile-hero{display:flex!important}
+            .navbar-brand.d-lg-none{display:none!important}
+        }
+        @media(min-width:992px){
+            .mobile-hero{display:none!important}
+        }
+    </style>
+    <style>
+        /* Animations scroll */
+        body.js-ready .anim { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+        body.js-ready .anim.zoom-in { transform: scale(.95); }
+        body.js-ready .anim.visible { opacity: 1 !important; transform: none !important; }
+        body.js-ready .anim.d1 { transition-delay: .1s; }
+        body.js-ready .anim.d2 { transition-delay: .2s; }
+        body.js-ready .anim.d3 { transition-delay: .3s; }
+    </style>
+    <style>
+        body.js-ready .anim { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+        body.js-ready .anim.zoom-in { transform: scale(.95); }
+        body.js-ready .anim.visible { opacity: 1 !important; transform: none !important; }
+        body.js-ready .anim.d1 { transition-delay: .1s; }
+        body.js-ready .anim.d2 { transition-delay: .2s; }
+        body.js-ready .anim.d3 { transition-delay: .3s; }
+    </style>
+    <style>
+        /* Animation titres au scroll */
+        .{
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s cubic-bezier(.22,.61,.36,1), transform 0.7s cubic-bezier(.22,.61,.36,1);
+        }
+        ..visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#2C3E50;box-shadow:0 2px 10px rgba(0,0,0,.1)">
+        <div class="container">
+            <!-- Logo desktop -->
+            <a class="navbar-brand d-none d-lg-flex align-items-center" href="index.html">
+                <img src="images/logo-epv.png" alt="Logo" height="70" class="me-3">
+                <div>
+                    <div style="color:#FFFFFF;font-weight:700;font-size:1.4rem;letter-spacing:2px">EPV PHILADELPHIE PARIS</div>
+                    <div style="color:#D4B896;font-size:.9rem;font-style:italic;letter-spacing:1px">Une Église forte commence par des familles enracinées en Christ</div>
+                </div>
+            </a>
+            <!-- Logo mobile (dans la navbar, juste le logo petit) -->
+            <a class="navbar-brand d-lg-none" href="index.html">
+                <img src="images/logo-epv.png" alt="Logo" height="45">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" style="color:#FFFFFF;font-weight:500" href="index.html">Accueil</a></li>
+<li class="nav-item"><a class="nav-link" style="color:#FFFFFF;font-weight:500" href="rendez-vous.html">Rendez-vous pastoral</a></li>
+<li class="nav-item"><a class="nav-link fw-bold" style="color:#D4B896;font-weight:600" href="medias.html">Médias</a></li>
+<li class="nav-item"><a class="nav-link" style="color:#FFFFFF;font-weight:500" href="boutique.html">Boutique/Soutien</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" style="color:#FFFFFF;font-weight:500">Plus</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="departements.html">Nos départements</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="inscription-ecodim.html">Inscription Ecodim</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="nouveau-venu.html">Inscription nouveaux venus</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero mobile: logo + phrase (visible seulement sur mobile) -->
+    <div class="mobile-hero" style="display:none;background:#2C3E50;padding:1.5rem 1rem 1rem;flex-direction:column;align-items:center;text-align:center;border-bottom:3px solid #D4B896">
+        <img src="images/logo-epv.png" alt="Logo" height="70" class="mb-2">
+        <div style="color:#FFFFFF;font-weight:700;font-size:1.1rem;letter-spacing:1px">EPV PHILADELPHIE PARIS</div>
+        <div style="color:#D4B896;font-size:.85rem;font-style:italic;margin-top:.3rem">Une Église forte commence par des familles enracinées en Christ</div>
+    </div>
+    <!-- Navigation -->
+        <!-- Navigation -->
+            <!-- Navigation Style MFD -->
+    
+                <div class="d-none d-md-block" style="background:linear-gradient(180deg,#2C3E50 0%,#1B3A52 100%);padding:1rem 0;border-bottom:3px solid #D4B896">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6"><p class="mb-0" style="color:#FFF;font-size:.95rem"><i class="bi bi-geo-alt-fill me-2" style="color:#D4B896"></i>410 clos de la courtine, 93160 Noisy-Le-Grand</p></div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-flex justify-content-md-end align-items-center gap-3 flex-wrap">
+                        <span style="color:#FFF;font-size:.95rem" ><i class="bi bi-envelope-fill me-2" style="color:#D4B896"></i><a href="mailto:contact@epvphiladelphie.fr" style="color:#FFFFFF;text-decoration:none;">contact@epvphiladelphie.fr</a></span>
+                        <span style="color:#FFF;font-size:.95rem" ><i class="bi bi-telephone-fill me-2" style="color:#D4B896"></i>06 98 87 95 24</span>
+                        <div class="d-flex gap-2">
+                            <a href="https://www.facebook.com/people/Epv-Philadelphie/100081168060680/#" target="_blank" style="color:#D4B896;font-size:1.2rem"><i class="bi bi-facebook"></i></a>
+                            <a href="https://www.instagram.com/epv_philadelphie_paris_france" target="_blank" style="color:#D4B896;font-size:1.2rem"><i class="bi bi-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@epvphiladelphie?is_from_webapp=1&sender_device=pc" target="_blank" style="color:#D4B896;font-size:1.2rem"><i class="bi bi-tiktok"></i></a>
+                            <a href="https://www.youtube.com/@e.p.vphiladelphieparis9228" target="_blank" style="color:#D4B896;font-size:1.2rem"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="py-5" style="background-color: #E8D5C4;">
+        <div class="container text-center">
+            <h1 class="title-anim anim epv-pg-title display-6 fw-bold" style="color: #1A1A1A;">Médiathèque</h1>
+            <p class="lead 2" style="color: #4A4A4A;">Podcasts, enseignements</p>
+        </div>
+    </section>
+
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+    <!-- Featured Podcast -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center bg-primary text-white rounded p-5 mb-5">
+                <div class="col-lg-6">
+                    <h2 class="title-anim anim d1 display-5 mb-3" style="color: #1A1A1A;" >Notre podcast</h2>
+                    <p class="lead mb-4" style="color: #4A4A4A;">Découvrez nos enseignements, méditations et réflexions spirituelles. Un nouveau contenu chaque semaine pour nourrir votre foi et accompagner votre cheminement.</p>
+                    <a href="#podcasts" class="btn btn-light btn-lg">Écouter maintenant</a>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <i class="bi bi-broadcast display-1"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Podcast Episodes -->
+    <section class="py-5" id="podcasts">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
+                <h2 class="title-anim anim d1">Derniers épisodes</h2>
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-primary active filter-btn" data-filter="all" data-color="primary">Tous</button>
+                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="enseignement" data-color="primary">Enseignements</button>
+                    <button type="button" class="btn btn-outline-success filter-btn" data-filter="meditation" data-color="success">Méditations</button>
+                    <button type="button" class="btn btn-outline-warning filter-btn" data-filter="temoignage" data-color="warning">Témoignages</button>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Episode 1 -->
+                <div class="col-lg-6 podcast-item" data-category="enseignement">
+                    <div class="card h-100 shadow-sm" > <div class="row g-0">
+                            <div class="col-md-4 bg-primary d-flex align-items-center justify-content-center p-4">
+                                <i class="bi bi-mic-fill text-white display-1"></i>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <span class="badge bg-primary">Enseignement</span>
+                                        <small class="text-muted">45 min</small>
+                                    </div>
+                                    <h5 class="anim d3 card-title" style="color: #1A1A1A;">La foi au quotidien</h5>
+                                    <p class="card-text text-muted mb-3" style="color: #4A4A4A;">Comment vivre sa foi dans les défis du quotidien ? Réflexions et conseils pratiques pour intégrer la spiritualité dans votre vie de tous les jours.</p>
+                                    <div class="mb-3">
+                                        <small class="text-muted">
+                                            <i class="bi bi-calendar3 me-1"></i> 15 janvier 2024
+                                            <i class="bi bi-person ms-3 me-1"></i> Pasteur Martin
+                                        </small>
+                                    </div>
+                                    <audio controls class="w-100 mb-2">
+                                        <source src="#" type="audio/mpeg">
+                                        Votre navigateur ne supporte pas l'audio.
+                                    </audio>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-sm btn-outline-primary btn-share">
+                                            <i class="bi bi-download"></i> Télécharger
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-primary btn-share">
+                                            <i class="bi bi-share"></i> Partager
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Episode 2 -->
+                <div class="col-lg-6 podcast-item" data-category="meditation">
+                    <div class="card h-100 shadow-sm"> <div class="row g-0">
+                            <div class="col-md-4 bg-primary d-flex align-items-center justify-content-center p-4">
+                                <i class="bi bi-mic-fill text-white display-1"></i>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <span class="badge bg-success">Méditation</span>
+                                        <small class="text-muted">20 min</small>
+                                    </div>
+                                    <h5 class="anim d3 card-title" style="color: #1A1A1A;">Trouver la paix intérieure</h5>
+                                    <p class="card-text text-muted mb-3" style="color: #4A4A4A;">Méditation guidée pour cultiver la sérénité et l'apaisement dans les moments de turbulence. Accompagnement musical doux.</p>
+                                    <div class="mb-3">
+                                        <small class="text-muted">
+                                            <i class="bi bi-calendar3 me-1"></i> 12 janvier 2024
+                                            <i class="bi bi-person ms-3 me-1"></i> Sœur Claire
+                                        </small>
+                                    </div>
+                                    <audio controls class="w-100 mb-2">
+                                        <source src="#" type="audio/mpeg">
+                                        Votre navigateur ne supporte pas l'audio.
+                                    </audio>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-sm btn-outline-primary btn-share">
+                                            <i class="bi bi-download"></i> Télécharger
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-primary btn-share">
+                                            <i class="bi bi-share"></i> Partager
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Episode 3 -->
+                <div class="col-lg-6 podcast-item" data-category="temoignage">
+                    <div class="card h-100 shadow-sm" > <div class="row g-0">
+                            <div class="col-md-4 bg-primary d-flex align-items-center justify-content-center p-4">
+                                <i class="bi bi-mic-fill text-white display-1"></i>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <span class="badge bg-warning">Témoignage</span>
+                                        <small class="text-muted">30 min</small>
+                                    </div>
+                                    <h5 class="anim d3 card-title" style="color: #1A1A1A;">Parcours de foi - Marie</h5>
+                                    <p class="card-text text-muted mb-3" style="color: #4A4A4A;">Marie partage son parcours de foi, ses doutes, ses découvertes et comment la spiritualité a transformé sa vie.</p>
+                                    <div class="mb-3">
+                                        <small class="text-muted">
+                                            <i class="bi bi-calendar3 me-1"></i> 8 janvier 2024
+                                            <i class="bi bi-person ms-3 me-1"></i> Marie L.
+                                        </small>
+                                    </div>
+                                    <audio controls class="w-100 mb-2">
+                                        <source src="#" type="audio/mpeg">
+                                        Votre navigateur ne supporte pas l'audio.
+                                    </audio>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-download"></i> Télécharger
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-share"></i> Partager
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Episode 4 -->
+                <div class="col-lg-6 podcast-item" data-category="enseignement">
+                    <div class="card h-100 shadow-sm" > <div class="row g-0">
+                            <div class="col-md-4 bg-primary d-flex align-items-center justify-content-center p-4">
+                                <i class="bi bi-book text-white display-1"></i>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <span class="badge bg-primary">Enseignement</span>
+                                        <small class="text-muted">50 min</small>
+                                    </div>
+                                    <h5 class="anim d3 card-title" style="color: #1A1A1A;">Comprendre les textes sacrés</h5>
+                                    <p class="card-text text-muted mb-3" style="color: #4A4A4A;">Une approche accessible pour découvrir et comprendre les grands textes spirituels. Épisode 1 : Les paraboles.</p>
+                                    <div class="mb-3">
+                                        <small class="text-muted">
+                                            <i class="bi bi-calendar3 me-1"></i> 5 janvier 2024
+                                            <i class="bi bi-person ms-3 me-1"></i> Pasteur Martin
+                                        </small>
+                                    </div>
+                                    <audio controls class="w-100 mb-2">
+                                        <source src="#" type="audio/mpeg">
+                                        Votre navigateur ne supporte pas l'audio.
+                                    </audio>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-sm btn-outline-primary btn-share">
+                                            <i class="bi bi-download"></i> Télécharger
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-primary btn-share">
+                                            <i class="bi bi-share"></i> Partager
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More -->
+            <div class="text-center mt-5">
+                <button class="btn btn-outline-primary btn-lg btn-load-more">
+                    <i class="bi bi-arrow-clockwise me-2"></i>Charger plus d'épisodes
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Live Section -->
+    <section class="py-5" style="background-color: #3A5F8F;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 text-center" > <i class="bi bi-instagram display-3 mb-4" style="color: #E4405F;"></i>
+                    <h2 class="title-anim anim d1 mb-4" style="color: white;">Suivez nos lives Instagram</h2>
+                    <p style="color: white;" class="lead mb-4" style="color: #2C3E50;">Rejoignez-nous en direct pour nos enseignements, prières et moments de partage</p>
+                    
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h5 class="anim d3 mb-3" style="color: #1A1A1A;">Connectez-vous sur Instagram</h5>
+                            <p  class="text-muted mb-4" style="color: #D4B896;">Pour ne manquer aucun de nos lives, suivez notre compte Instagram et activez les notifications</p>
+                            
+                            <a href="https://www.instagram.com/epv_philadelphie_paris_france?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn btn-lg w-100 text-white mb-3" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);">
+                                <i class="bi bi-instagram me-2"></i>Suivre sur Instagram
+                            </a>
+                     
+                            <p  class="small text-muted mb-0" style="color: #D4B896;">
+                                <i class="bi bi-bell me-1"></i>
+                                N'oubliez pas d'activer les notifications pour être alerté lors de nos prochains lives
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="bi bi-calendar-event me-2"></i>
+                        <strong>Prochains lives :</strong> Tous les dimanches de 10h à 12h
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-5" style= "background-color: #E8D5C4;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm" > <div class="card-body p-5 text-center">
+                            <i class="bi bi-envelope-heart display-4 mb-3" style="color: #C4A574;"></i>
+                            <h3 class="title-anim anim d2 mb-3" style="color: #1A1A1A;">Restez connecté</h3>
+                            <p class="mb-4">Recevez une notification par email à chaque nouveau contenu</p>
+                            
+                            <form action="https://formsubmit.co/dorcasmordiva@gmail.com" method="POST">
+                                <input type="hidden" name="_subject" value="Nouvelle inscription Newsletter">
+                                <input type="hidden" name="_captcha" value="false">
+                                <input type="hidden" name="_autoresponse" value="Merci de vous être inscrit à notre newsletter ! Vous recevrez désormais toutes nos actualités et nouveaux contenus. Pour vous désinscrire à tout moment, envoyez simplement un email à dorcasmordiva@gmail.com avec 'DÉSINSCRIPTION' en objet. À bientôt ! L'équipe EPV Philadelphie Paris">
+                                
+                                <div class="row g-2">
+                                    <div class="col-md-8">
+                                        <input type="email" name="email" class="form-control form-control-lg" placeholder="Votre email" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button type="submit" class="btn btn-primary btn-lg w-100">S'inscrire</button>
+                                    </div>
+                                </div>
+                                
+                                <p class="small text-muted mt-3 mb-0" style="color: #4A4A4A;">
+                                    <i class="bi bi-shield-check me-1"></i>
+                                    Vos données sont protégées. Désinscription possible à tout moment.
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coming Soon -->
+    <section class="py-5" style="background-color: #3A5F8F;">
+        <div class="container">
+            <h2 class="title-anim anim d1 text-center mb-5" style="color: #FFFFFF;">Prochainement</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm" > <div class="card-body text-center">
+                            <i class="bi bi-camera-video display-3 text-muted mb-3"></i>
+                            <h5  style="color: black;" class="anim d3">Vidéos de sermons</h5>
+                            <p class="text-black" style="color: black;" >Bientôt disponible : retrouvez nos enseignements en vidéo</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm" > <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="bi bi-file-earmark-text display-3 text-muted mb-2"></i>
+                                <h5 style="color: #2C3E50;" class="anim d3">Articles &amp; Ressources</h5>
+                            </div>
+                            <ul class="list-unstyled mb-2">
+                                <li class="mb-2">
+                                    <a href="pdfs/compte-rendu-culte.pdf" target="_blank" class="d-flex align-items-center text-decoration-none" style="color:#2C3E50;">
+                                        <i class="bi bi-file-earmark-pdf text-danger me-2 fs-5"></i>Compte rendu du culte
+                                    </a>
+                                </li>
+                                <li class="mb-2">
+                                    <a href="pdfs/formation-1.pdf" target="_blank" class="d-flex align-items-center text-decoration-none" style="color:#2C3E50;">
+                                        <i class="bi bi-file-earmark-pdf text-danger me-2 fs-5"></i>PDF de formation — Module 1
+                                    </a>
+                                </li>
+                            </ul>
+                            <small class="text-muted"><i class="bi bi-plus-circle me-1"></i>D'autres ressources seront ajoutées au fur et à mesure</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm" > <div class="card-body text-center">
+                            <i class="bi bi-calendar-event display-3 text-muted mb-3"></i>
+                            <h5 style="color: #2C3E50;" class="anim d3">Événements en direct</h5>
+                            <p class="text-muted">Participez à nos événements en ligne en direct</p>
+                        </div>
+                    </div>
+                </div>
+	</section>
+				
+	 <section class="py-5" style="background-color: #E8D5C4;">
+        <div class="container">
+            <h2 class="title-anim anim d1 text-center mb-5" style="color: black;">Événements à venir</h2> 
+			<div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm" style="background:#fff;"> <div class="card-body text-center">
+                        <div style="overflow:hidden;border-radius:0.375rem 0.375rem 0 0;background:#fff;">
+                            <a href="images/conférence-maman.JPG" target="_blank">
+                                <img src="images/conférence-maman.JPG" alt="Conférence des femmes"
+                                    style="width:100%;height:220px;object-fit:contain;background:#fff;display:block;transition:transform 0.4s ease;cursor:zoom-in;"
+                                    onmouseover="this.style.transform='scale(1.15)'"
+                                    onmouseout="this.style.transform='scale(1)'">
+                            </a>
+                        </div>
+						</div>
+                        <div class="card-body text-center py-3" style="background:#fff;">
+                            <h5 style="color: #2C3E50;" class="anim d3 mb-2">Conférence des femmes</h5>
+                            <p class="mb-1" style="color:#3A5F8F;font-weight:600;font-size:0.95rem;">Du 07 au 08 mars 2026 <br> - Le 07 de 12h00 à 17h00 <br> - Le 08 de 9h30 à 12h00</p>
+                            <a href="https://www.instagram.com/reel/DU-g2-nkZpO/?igsh=MWoxcmFwYTRmY2UwOQ==" target="_blank" class="btn btn-sm mt-2" style="background-color:#D4B896;color:#2C3E50;font-weight:600;">
+                                <i class="bi bi-instagram me-1"></i>Voir la vidéo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+				<div class="col-md-4">
+					<div class="card border-0 shadow-sm" style="cursor:pointer;" data-bs-toggle="modal" data-bs-target="#modalBapteme">
+						<div class="card-body text-center mb-3">
+							<i class="bi bi-droplet-fill mb-2 fs-3" style="color:#3A5F8F;"></i>
+							<h6 style="color:#2C3E50;" class="anim d3 fw-bold mb-1">Session baptême</h6>
+							<p class="text-muted">Avril 2026</p>
+							<span class="btn btn-sm" style="background-color:#3A5F8F;color:#fff;">Je souhaite participer au cours d'affermissement dans le but d'un baptême</span>
+						</div>
+					</div>
+				</div>
+
+    <!-- Modal Baptême -->
+    <div class="modal fade" id="modalBapteme" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+                <div class="modal-header" style="background:#2C3E50;">
+                    <h5 class="modal-title" style="color:#D4B896;"><i class="bi bi-droplet-fill me-2"></i>Cours d'affermissement – Baptême</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p style="color:#2C3E50;" class="mb-4">Je souhaite participer au cours d'affermissement dans le but d'un baptême.</p>
+                    <form action="https://formsubmit.co/contact@epvphiladelphie.fr" method="POST">
+                        <input type="hidden" name="_subject" value="Inscription cours affermissement – Baptême">
+                        <input type="hidden" name="_captcha" value="false">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" style="color:#4A4A4A;">Nom *</label>
+                                <input type="text" class="form-control" name="nom" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" style="color:#4A4A4A;">Prénom *</label>
+                                <input type="text" class="form-control" name="prenom" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" style="color:#4A4A4A;">Téléphone *</label>
+                                <input type="tel" class="form-control" name="telephone" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" style="color:#4A4A4A;">Adresse e-mail *</label>
+                                <input type="email" class="form-control" name="email" required>
+                            </div>
+                        </div>
+                        <p class="text-muted mt-3 mb-3" style="font-size:0.75rem;"><i class="bi bi-info-circle me-1"></i>Ces éléments seront repris pour l'élaboration des diplômes de baptême.</p>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary"><i class="bi bi-send me-2"></i>Envoyer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+			</div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <img src="images/logo-epv.png" alt="Logo" height="50" class="mb-2 d-block">
+                    <small class="text-white-50">EPV Philadelphie Paris<br>410 clos de la courtine<br>93160 Noisy-Le-Grand<br><i class="bi bi-telephone-fill me-1"></i>06 98 87 95 24<br><i class="bi bi-envelope-fill me-1"></i><a href="mailto:contact@epvphiladelphie.fr" style="color:rgba(255,255,255,.5);text-decoration:none;">contact@epvphiladelphie.fr</a></small>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="text-white-50 mb-2">Navigation</h6>
+                                                            <ul class="list-unstyled" style="font-size:.9rem">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Accueil</a></li>
+                        <li><a href="rendez-vous.html" class="text-white-50 text-decoration-none">Rendez-vous pastoral</a></li>
+                        <li><a href="medias.html" class="text-white-50 text-decoration-none">Médias</a></li>
+                        <li><a href="boutique.html" class="text-white-50 text-decoration-none">Boutique/Soutien</a></li>
+                        <li><a href="departements.html" class="text-white-50 text-decoration-none">Nos départements</a></li>
+                        <li><a href="inscription-ecodim.html" class="text-white-50 text-decoration-none">Inscription Ecodim</a></li>
+                        <li><a href="nouveau-venu.html" class="text-white-50 text-decoration-none">Inscription nouveaux venus</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="text-white-50 mb-2">Légal</h6>
+                    <ul class="list-unstyled" style="font-size:.9rem">
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-bs-toggle="modal" data-bs-target="#mentionsLegalesModal">Mentions légales</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-bs-toggle="modal" data-bs-target="#cguModal">Conditions générales d'utilisation</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-bs-toggle="modal" data-bs-target="#cgvModal">Conditions générales de vente</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-bs-toggle="modal" data-bs-target="#confidentialiteModal">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="text-white mb-2">Suivez-nous</h6>
+                    <p class="text-white-50 mb-3" style="font-size:.85rem">Restez connectés et suivez nos actualités sur nos réseaux sociaux.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/people/Epv-Philadelphie/100081168060680/#" target="_blank" class="text-white-50 text-decoration-none d-flex flex-column align-items-center gap-1" style="font-size:.75rem"><i class="bi bi-facebook fs-4"></i><span>Facebook</span></a>
+                        <a href="https://www.instagram.com/epv_philadelphie_paris_france" target="_blank" class="text-white-50 text-decoration-none d-flex flex-column align-items-center gap-1" style="font-size:.75rem"><i class="bi bi-instagram fs-4"></i><span>Instagram</span></a>
+                        <a href="https://www.youtube.com/@e.p.vphiladelphieparis9228" target="_blank" class="text-white-50 text-decoration-none d-flex flex-column align-items-center gap-1" style="font-size:.75rem"><i class="bi bi-youtube fs-4"></i><span>YouTube</span></a>
+                        <a href="https://www.tiktok.com/@epvphiladelphie?is_from_webapp=1&sender_device=pc" target="_blank" class="text-white-50 text-decoration-none d-flex flex-column align-items-center gap-1" style="font-size:.75rem"><i class="bi bi-tiktok fs-4"></i><span>TikTok</span></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-3">
+            <p class="text-center text-white-50 mb-0" style="font-size:.85rem">&copy; 2026 EPV Philadelphie Paris. Tous droits réservés.</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            document.body.classList.add('js-ready');
+            var io = new IntersectionObserver(function(entries) {
+                entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+            }, { threshold: 0.05 });
+            document.querySelectorAll('.anim').forEach(function(el) { io.observe(el); });
+            
+            var mobileHero = document.querySelector('.mobile-hero');
+            if (mobileHero) {
+                if (window.innerWidth < 992) mobileHero.style.display = 'flex';
+                window.addEventListener('resize', function() {
+                    mobileHero.style.display = window.innerWidth < 992 ? 'flex' : 'none';
+                });
+            }
+        });
+        // Animation titres au scroll
+        var titleObs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(e) {
+                if (e.isIntersecting) { e.target.classList.add('visible'); titleObs.unobserve(e.target); }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+        document.querySelectorAll('.title-anim').forEach(function(el) { titleObs.observe(el); });
+    </script>
+
+    <div class="modal fade" id="mentionsLegalesModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+        <div class="modal-header" style="background:#2C3E50"><h5 class="modal-title" style="color:#D4B896">Mentions légales</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body" style="background:#E8D5C4;color:#2C3E50">
+            <h5 style="color:#1A1A1A">1. Éditeur du site</h5>
+            <p><strong>Église Protestante Vivante Philadelphie Paris</strong> (EPV Philadelphie)<br>Association cultuelle loi 1901<br>410 clos de la courtine, 93160 Noisy-Le-Grand, France<br>Téléphone : 06 98 87 95 24 / 07 69 82 63 54<br>Email : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a><br>Responsable de publication : Pasteur Vita Ntela Rodrigue</p>
+            <hr><h5 style="color:#1A1A1A">2. Hébergement</h5>
+            <p>Le site est hébergé par <strong>Netlify, Inc.</strong><br>512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis<br>Site : <a href="https://www.netlify.com" style="color:#3A5F8F;" target="_blank">netlify.com</a></p>
+            <hr><h5 style="color:#1A1A1A">3. Propriété intellectuelle</h5>
+            <p>L'ensemble des contenus présents sur ce site sont la propriété exclusive d'EPV Philadelphie Paris. Toute reproduction sans accord écrit est interdite.</p>
+            <hr><h5 style="color:#1A1A1A">4. Droit applicable</h5>
+            <p>Le présent site est soumis au droit français. Tout litige relève de la compétence des tribunaux français.</p>
+        </div>
+        <div class="modal-footer" style="background:#E8D5C4"><button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button></div>
+    </div></div></div>
+    <div class="modal fade" id="cguModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+        <div class="modal-header" style="background:#2C3E50"><h5 class="modal-title" style="color:#D4B896">Conditions générales d'utilisation</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body" style="background:#E8D5C4;color:#2C3E50">
+            <p style="color:#666;font-size:.9rem"><em>Dernière mise à jour : février 2026</em></p>
+            <h5 style="color:#1A1A1A">1. Objet</h5><p>Les présentes CGU définissent les règles d'accès et d'utilisation du site <strong>epvphiladelphie.fr</strong>.</p>
+            <hr><h5 style="color:#1A1A1A">2. Accès au site</h5><p>Le site est accessible gratuitement. EPV Philadelphie Paris se réserve le droit de le modifier ou suspendre sans préavis.</p>
+            <hr><h5 style="color:#1A1A1A">3. Utilisation des formulaires</h5><p>L'utilisateur s'engage à fournir des informations exactes et complètes. Toute utilisation frauduleuse est interdite.</p>
+            <hr><h5 style="color:#1A1A1A">4. Contact</h5><p><a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a> — 06 98 87 95 24</p>
+        </div>
+        <div class="modal-footer" style="background:#E8D5C4"><button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button></div>
+    </div></div></div>
+    <div class="modal fade" id="cgvModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+        <div class="modal-header" style="background:#2C3E50"><h5 class="modal-title" style="color:#D4B896">Conditions générales de vente</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body" style="background:#E8D5C4;color:#2C3E50">
+            <p style="color:#666;font-size:.9rem"><em>Dernière mise à jour : février 2026</em></p>
+            <h5 style="color:#1A1A1A">Vendeur</h5><p>EPV Philadelphie Paris — <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a></p>
+            <hr><h5 style="color:#1A1A1A">Produits & Prix</h5><p>Chemise pastorale : 15,00 € (main propre) / 19,99 € (Mondial Relay)<br>Bible : 10,00 € (main propre) / 14,99 € (Mondial Relay)</p>
+            <hr><h5 style="color:#1A1A1A">Paiement</h5><p>PayPal ou Wero, en ligne avant expédition.</p>
+            <hr><h5 style="color:#1A1A1A">Rétractation</h5><p>14 jours après réception (art. L221-18 Code conso). Contact : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a></p>
+        </div>
+        <div class="modal-footer" style="background:#E8D5C4"><button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button></div>
+    </div></div></div>
+    <div class="modal fade" id="confidentialiteModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+        <div class="modal-header" style="background:#2C3E50"><h5 class="modal-title" style="color:#D4B896">Politique de confidentialité</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body" style="background:#E8D5C4;color:#2C3E50">
+            <p style="color:#666;font-size:.9rem"><em>Dernière mise à jour : février 2026</em></p>
+            <h5 style="color:#1A1A1A">1. Responsable</h5><p>EPV Philadelphie Paris — <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a></p>
+            <hr><h5 style="color:#1A1A1A">2. Données collectées</h5><p>Nom, prénom, email, téléphone — uniquement via vos formulaires.</p>
+            <hr><h5 style="color:#1A1A1A">3. Finalités</h5><p>Traitement de vos demandes, inscriptions, commandes et dons. Suivi pastoral et administratif.</p>
+            <hr><h5 style="color:#1A1A1A">4. Conservation</h5><p>3 ans maximum (5 ans pour les commandes). Données jamais vendues ni cédées.</p>
+            <hr><h5 style="color:#1A1A1A">5. Vos droits (RGPD)</h5><p>Accès, rectification, effacement, portabilité, opposition. Contact : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a></p>
+            <hr><h5 style="color:#1A1A1A">6. Cookies</h5><p>Cookies techniques uniquement. Aucun cookie publicitaire ou de tracking.</p>
+        </div>
+        <div class="modal-footer" style="background:#E8D5C4"><button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button></div>
+    </div></div></div>
+</body>
+</html>

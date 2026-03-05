@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique - Epv Philadelphie Paris</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+    <style>
+        body { font-family: 'EB Garamond', 'Bookman Old Style', serif; color: #374151;     padding-top: 0;
+        }
+        h1, h2, h3, h4, h5, h6 { font-family: 'EB Garamond', 'Bookman Old Style', serif; font-weight: 600; }
+        .product-card { transition: transform 0.3s; cursor: pointer; }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .product-image { height: 250px; object-fit: contain; background:#f8f8f8; width: 100%; }
+        .price { font-size: 1.5rem; font-weight: bold; color: #D4B896; }
+    </style>
+    <style>
+        /* EPV ANIMATIONS */
+        @keyframes epvDown {0%{opacity:0;transform:translateY(-24px)}100%{opacity:1;transform:none}}
+        @keyframes epvUp   {0%{opacity:0;transform:translateY(24px)} 100%{opacity:1;transform:none}}
+        .pg-title{animation:epvDown .8s ease both}
+        .pg-sub  {animation:epvUp   .8s .25s ease both}
+        /* Scroll-triggered */
+        .a{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+        .a.al{transform:translateX(-28px)}.a.ar{transform:translateX(28px)}.a.az{transform:scale(.93)}
+        .a.on{opacity:1!important;transform:none!important}
+        .a.t1{transition-delay:.07s}.a.t2{transition-delay:.14s}.a.t3{transition-delay:.21s}
+        .a.t4{transition-delay:.28s}.a.t5{transition-delay:.35s}.a.t6{transition-delay:.42s}
+        .a.t7{transition-delay:.49s}.a.t8{transition-delay:.56s}
+        /* Mobile: hero banner sous la navbar */
+        @media(max-width:991px){
+            .mobile-hero{display:flex!important}
+            .navbar-brand.d-lg-none{display:none!important}
+        }
+        @media(min-width:992px){
+            .mobile-hero{display:none!important}
+        }
+    </style>
+    <style>
+        /* Animations scroll */
+        body.js-ready .anim { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+        body.js-ready .anim.zoom-in { transform: scale(.95); }
+        body.js-ready .anim.visible { opacity: 1 !important; transform: none !important; }
+        body.js-ready .anim.d1 { transition-delay: .1s; }
+        body.js-ready .anim.d2 { transition-delay: .2s; }
+        body.js-ready .anim.d3 { transition-delay: .3s; }
+    </style>
+    <style>
+        body.js-ready .anim { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+        body.js-ready .anim.zoom-in { transform: scale(.95); }
+        body.js-ready .anim.visible { opacity: 1 !important; transform: none !important; }
+        body.js-ready .anim.d1 { transition-delay: .1s; }
+        body.js-ready .anim.d2 { transition-delay: .2s; }
+        body.js-ready .anim.d3 { transition-delay: .3s; }
+    </style>
+    <style>
+        /* Animation titres au scroll */
+        .{
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s cubic-bezier(.22,.61,.36,1), transform 0.7s cubic-bezier(.22,.61,.36,1);
+        }
+        ..visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#2C3E50;box-shadow:0 2px 10px rgba(0,0,0,.1)">
+        <div class="container">
+            <!-- Logo desktop -->
+            <a class="navbar-brand d-none d-lg-flex align-items-center" href="index.html">
+                <img src="images/logo-epv.png" alt="Logo" height="70" class="me-3">
+                <div>
+                    <div style="color:#FFFFFF;font-weight:700;font-size:1.4rem;letter-spacing:2px">EPV PHILADELPHIE PARIS</div>
+                    <div style="color:#D4B896;font-size:.9rem;font-style:italic;letter-spacing:1px">Une Église forte commence par des familles enracinées en Christ</div>
+                </div>
+            </a>
+            <!-- Logo mobile (dans la navbar, juste le logo petit) -->
+            <a class="navbar-brand d-lg-none" href="index.html">
+                <img src="images/logo-epv.png" alt="Logo" height="45">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" style="color:#FFFFFF;font-weight:500" href="index.html">Accueil</a></li>
+<li class="nav-item"><a class="nav-link" style="color:#FFFFFF;font-weight:500" href="rendez-vous.html">Rendez-vous pastoral</a></li>
+<li class="nav-item"><a class="nav-link" style="color:#FFFFFF;font-weight:500" href="medias.html">Médias</a></li>
+<li class="nav-item"><a class="nav-link fw-bold" style="color:#D4B896;font-weight:600" href="boutique.html">Boutique/Soutien</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" style="color:#FFFFFF;font-weight:500">Plus</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="departements.html">Nos départements</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="inscription-ecodim.html">Inscription Ecodim</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="nouveau-venu.html">Inscription nouveaux venus</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero mobile: logo + phrase (visible seulement sur mobile) -->
+    <div class="mobile-hero" style="display:none;background:#2C3E50;padding:1.5rem 1rem 1rem;flex-direction:column;align-items:center;text-align:center;border-bottom:3px solid #D4B896">
+        <img src="images/logo-epv.png" alt="Logo" height="70" class="mb-2">
+        <div style="color:#FFFFFF;font-weight:700;font-size:1.1rem;letter-spacing:1px">EPV PHILADELPHIE PARIS</div>
+        <div style="color:#D4B896;font-size:.85rem;font-style:italic;margin-top:.3rem">Une Église forte commence par des familles enracinées en Christ</div>
+    </div>
+    <!-- Navbar identique -->
+    <!-- Navigation Style MFD -->
+    
+            <div class="d-none d-md-block" style="background:linear-gradient(180deg,#2C3E50 0%,#1B3A52 100%);padding:1rem 0;border-bottom:3px solid #D4B896">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6"><p class="mb-0" style="color:#FFF;font-size:.95rem"><i class="bi bi-geo-alt-fill me-2" style="color:#D4B896"></i>410 clos de la courtine, 93160 Noisy-Le-Grand</p></div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-flex justify-content-md-end align-items-center gap-3 flex-wrap">
+                        <span style="color:#FFF;font-size:.95rem" ><i class="bi bi-envelope-fill me-2" style="color:#D4B896"></i><a href="mailto:contact@epvphiladelphie.fr" style="color:#FFFFFF;text-decoration:none;">contact@epvphiladelphie.fr</a></span>
+                        <span style="color:#FFF;font-size:.95rem" ><i class="bi bi-telephone-fill me-2" style="color:#D4B896"></i>06 98 87 95 24</span>
+                        <div class="d-flex gap-2">
+                            <a href="https://www.facebook.com/people/Epv-Philadelphie/100081168060680/#" target="_blank" style="color:#D4B896;font-size:1.2rem"><i class="bi bi-facebook"></i></a>
+                            <a href="https://www.instagram.com/epv_philadelphie_paris_france" target="_blank" style="color:#D4B896;font-size:1.2rem"><i class="bi bi-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@epvphiladelphie?is_from_webapp=1&sender_device=pc" target="_blank" style="color:#D4B896;font-size:1.2rem"><i class="bi bi-tiktok"></i></a>
+                            <a href="https://www.youtube.com/@e.p.vphiladelphieparis9228" target="_blank" style="color:#D4B896;font-size:1.2rem"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Titre -->
+    <section class="py-5 text-center" style="background-color: #E8D5C4;">
+        <div class="container">
+            <h1 class="title-anim anim epv-pg-title display-6 fw-bold" style="color: #1A1A1A;">Boutique et soutien</h1>
+        </div>
+    </section>
+
+    <!-- Section Produits -->
+    <section class="py-5" style="background-color: #3A5F8F;">
+        <div class="container">
+            <h2 class="title-anim anim d1 text-center mb-5" style="color: #FFFFFF;">Boutique</h2>
+            <div class="row justify-content-center">
+                <!-- Produit 1 -->
+                <!-- Chemise pastorale -->
+                <div class="col-lg-4 col-md-6 col-sm-8 mb-4">
+                    <div class="card product-card" style="border:none;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.18);">
+                        <img src="images/chemise.jpg" class="anim zoom-in az card-img-top" alt="Chemise pastorale" style="height:280px;object-fit:contain;">
+                        <div class="card-body text-center p-4" style="background:#fff;">
+                            <h5 class="anim d3 card-title fw-bold mb-1" style="color:#2C3E50;">Chemise pastorale</h5>
+                            <p class="mb-2" style="color:#D4B896;font-weight:600;font-size:1.1rem;">15,00 €</p>
+                            <hr class="my-2">
+                            <p class="card-text mb-2" style="color:#4A4A4A;font-size:0.97rem;line-height:1.6;">Disponible en plusieurs tailles. Précisez votre taille lors de la commande.</p>
+                            <button class="btn btn-primary w-100 mt-2" data-bs-toggle="modal" data-bs-target="#chemiseModal">
+                                <i class="bi bi-cart-plus me-2"></i>Commander
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bible -->
+                <div class="col-lg-4 col-md-6 col-sm-8 mb-4">
+                    <div class="card product-card" style="border:none;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.18);">
+                        <img src="images/bible.png" class="anim zoom-in az card-img-top" alt="Bible" style="height:280px;object-fit:contain;">
+                        <div class="card-body text-center p-4" style="background:#fff;">
+                            <h5 class="anim d3 card-title fw-bold mb-1" style="color:#2C3E50;">Bible</h5>
+                            <p class="mb-2" style="color:#D4B896;font-weight:600;font-size:1.1rem;">10,00 €</p>
+                            <hr class="my-2">
+                            <p class="card-text mb-3" style="color:#4A4A4A;font-size:0.97rem;line-height:1.6;">Bible complète avec notes explicatives, commentaires théologiques et index thématique.</p>
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#paymentModal">
+                                <i class="bi bi-cart-plus me-2"></i>Commander
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Section Don -->
+    <section class="py-5" style="background-color: #E8D5C4;">
+        <div class="container">
+            <h2 class="title-anim anim d1 text-center mb-2" style="color: #1A1A1A; font-size: 2.2rem;">Faire un don</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+
+                    <!-- Onglets type de don -->
+                    <div class="d-flex gap-3 mb-4 flex-wrap">
+                        <button class="btn btn-primary px-4 py-2 don-tab-btn active" data-tab="ponctuel" id="tab-ponctuel">
+                            <i class="bi bi-gift me-2"></i>Don ponctuel
+                        </button>
+                        <button class="btn btn-outline-primary px-4 py-2 don-tab-btn" data-tab="mensuel" id="tab-mensuel">
+                            <i class="bi bi-check2-square me-2"></i>Don mensuel
+                        </button>
+                        <button class="btn btn-outline-primary px-4 py-2 don-tab-btn" data-tab="anonyme" id="tab-anonyme">
+                            <i class="bi bi-incognito me-2"></i>Don anonyme
+                        </button>
+                    </div>
+
+                    <!-- Contenu onglets -->
+                    <div id="don-ponctuel" class="don-tab-content">
+                        <div class="card border-0 shadow-sm p-4">
+                            <h4 class="title-anim anim d2 text-center mb-4" style="color: #1A1A1A;">Faire un don ponctuel</h4>
+                            <form id="donPonctuelForm" onsubmit="return submitDon(event, 'ponctuel')">
+                                <p class="fw-bold mb-2">Choisissez un montant</p>
+                                <div class="d-flex gap-2 mb-3 flex-wrap">
+                                    <button type="button" class="btn btn-outline-primary amount-btn" data-amount="20">20 €</button>
+                                    <button type="button" class="btn btn-primary amount-btn" data-amount="50">50 €</button>
+                                    <button type="button" class="btn btn-outline-primary amount-btn" data-amount="100">100 €</button>
+                                    <button type="button" class="btn btn-outline-primary amount-btn" data-amount="200">200 €</button>
+                                </div>
+                                <p class="fw-bold mb-2">Ou un montant personnalisé</p>
+                                <div class="input-group mb-4">
+                                    <input type="number" class="form-control form-control-lg" id="donMontantPerso" placeholder="Montant" min="1">
+                                    <span class="input-group-text">€</span>
+                                </div>
+                                <hr>
+                                <h5 class="anim d3 mb-3">Vos informations</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Nom *</label>
+                                        <input type="text" class="form-control" name="nom" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Prénom *</label>
+                                        <input type="text" class="form-control" name="prenom" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Email *</label>
+                                        <input type="email" class="form-control" name="email" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Téléphone</label>
+                                        <input type="tel" class="form-control" name="telephone">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Adresse <small class="text-muted">(pour le reçu fiscal)</small></label>
+                                        <input type="text" class="form-control" name="adresse" placeholder="Rue, numéro">
+                                    </div>
+                                    <div class="col-md-5">
+                                        <label class="form-label">Code postal</label>
+                                        <input type="text" class="form-control" name="cp">
+                                    </div>
+                                    <div class="col-md-7">
+                                        <label class="form-label">Ville</label>
+                                        <input type="text" class="form-control" name="ville">
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="recuFiscal" checked>
+                                            <label class="form-check-label" for="recuFiscal">Je souhaite recevoir un reçu fiscal</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="rgpdDon" required>
+                                            <label class="form-check-label" for="rgpdDon">J'accepte que mes données personnelles soient utilisées pour le traitement de mon don *</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg w-100 mt-4" id="donSubmitBtn">
+                                    <i class="bi bi-heart-fill me-2"></i>Faire un don de <span id="donMontantLabel">50</span>€
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div id="don-mensuel" class="don-tab-content d-none">
+                        <div class="card border-0 shadow-sm p-4">
+                            <h4 class="title-anim anim d2 text-center mb-4" style="color: #1A1A1A;">Faire un don mensuel</h4>
+                            <form onsubmit="return submitDon(event, 'mensuel')">
+                                <p class="fw-bold mb-2">Choisissez un montant mensuel</p>
+                                <div class="d-flex gap-2 mb-3 flex-wrap">
+                                    <button type="button" class="btn btn-outline-primary amount-btn" data-amount="10">10 €/mois</button>
+                                    <button type="button" class="btn btn-primary amount-btn" data-amount="20">20 €/mois</button>
+                                    <button type="button" class="btn btn-outline-primary amount-btn" data-amount="50">50 €/mois</button>
+                                    <button type="button" class="btn btn-outline-primary amount-btn" data-amount="100">100 €/mois</button>
+                                </div>
+                                <div class="input-group mb-4">
+                                    <input type="number" class="form-control form-control-lg" placeholder="Montant personnalisé" min="1">
+                                    <span class="input-group-text">€/mois</span>
+                                </div>
+                                <hr>
+                                <h5 class="anim d3 mb-3">Vos informations</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6"><label class="form-label">Nom *</label><input type="text" class="form-control" required></div>
+                                    <div class="col-md-6"><label class="form-label">Prénom *</label><input type="text" class="form-control" required></div>
+                                    <div class="col-md-6"><label class="form-label">Email *</label><input type="email" class="form-control" required></div>
+                                    <div class="col-md-6"><label class="form-label">Téléphone</label><input type="tel" class="form-control"></div>
+                                    <div class="col-12"><label class="form-label">Adresse <small class="text-muted">(pour le reçu fiscal)</small></label><input type="text" class="form-control" placeholder="Rue, numéro"></div>
+                                    <div class="col-md-5"><label class="form-label">Code postal</label><input type="text" class="form-control"></div>
+                                    <div class="col-md-7"><label class="form-label">Ville</label><input type="text" class="form-control"></div>
+                                    <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Je souhaite recevoir un reçu fiscal annuel</label></div></div>
+                                    <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" required><label class="form-check-label">J'accepte que mes données personnelles soient utilisées pour le traitement de mon don *</label></div></div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">
+                                    <i class="bi bi-heart-fill me-2"></i>Souscrire un don mensuel
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div id="don-anonyme" class="don-tab-content d-none">
+                        <div class="card border-0 shadow-sm p-4">
+                            <h4 class="title-anim anim d2 text-center mb-4" style="color: #1A1A1A;">Faire un don anonyme</h4>
+                            <form onsubmit="return submitDon(event, 'anonyme')">
+                                <p class="fw-bold mb-2">Choisissez un montant</p>
+                                <div class="d-flex gap-2 mb-3 flex-wrap">
+                                    <button type="button" class="btn btn-outline-primary amount-btn" data-amount="20">20 €</button>
+                                    <button type="button" class="btn btn-primary amount-btn" data-amount="50">50 €</button>
+                                    <button type="button" class="btn btn-outline-primary amount-btn" data-amount="100">100 €</button>
+                                    <button type="button" class="btn btn-outline-primary amount-btn" data-amount="200">200 €</button>
+                                </div>
+                                <div class="input-group mb-4">
+                                    <input type="number" class="form-control form-control-lg" placeholder="Montant personnalisé" min="1">
+                                    <span class="input-group-text">€</span>
+                                </div>
+                                <div class="alert alert-secondary">
+                                    <i class="bi bi-incognito me-2"></i>
+                                    Votre identité ne sera pas conservée. Aucun reçu fiscal ne pourra être émis pour un don anonyme.
+                                </div>
+                                <div class="col-12 mb-3"><div class="form-check"><input class="form-check-input" type="checkbox" required><label class="form-check-label">J'accepte les conditions de traitement de ce don *</label></div></div>
+                                <button type="submit" class="btn btn-primary btn-lg w-100 mt-2">
+                                    <i class="bi bi-heart-fill me-2"></i>Faire un don anonyme
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Paiement Produit -->
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <img src="images/logo-epv.png" alt="Logo" height="50" class="mb-2 d-block">
+                    <small class="text-white-50">EPV Philadelphie Paris<br>410 clos de la courtine<br>93160 Noisy-Le-Grand<br><i class="bi bi-telephone-fill me-1"></i>06 98 87 95 24<br><i class="bi bi-envelope-fill me-1"></i><a href="mailto:contact@epvphiladelphie.fr" style="color:rgba(255,255,255,.5);text-decoration:none;">contact@epvphiladelphie.fr</a></small>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="text-white-50 mb-2">Navigation</h6>
+                                        <ul class="list-unstyled" style="font-size:.9rem">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Accueil</a></li>
+                        <li><a href="rendez-vous.html" class="text-white-50 text-decoration-none">Rendez-vous pastoral</a></li>
+                        <li><a href="medias.html" class="text-white-50 text-decoration-none">Médias</a></li>
+                        <li><a href="boutique.html" class="text-white-50 text-decoration-none">Boutique/Soutien</a></li>
+                        <li><a href="departements.html" class="text-white-50 text-decoration-none">Nos départements</a></li>
+                        <li><a href="inscription-ecodim.html" class="text-white-50 text-decoration-none">Inscription Ecodim</a></li>
+                        <li><a href="nouveau-venu.html" class="text-white-50 text-decoration-none">Inscription nouveaux venus</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="text-white-50 mb-2">Légal</h6>
+                    <ul class="list-unstyled" style="font-size:.9rem">
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-bs-toggle="modal" data-bs-target="#mentionsLegalesModal">Mentions légales</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-bs-toggle="modal" data-bs-target="#cguModal">Conditions générales d'utilisation</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-bs-toggle="modal" data-bs-target="#cgvModal">Conditions générales de vente</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-bs-toggle="modal" data-bs-target="#confidentialiteModal">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="text-white mb-2">Suivez-nous</h6>
+                    <p class="text-white-50 mb-3" style="font-size:.85rem">Restez connectés et suivez nos actualités sur nos réseaux sociaux.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/people/Epv-Philadelphie/100081168060680/#" target="_blank" class="text-white-50 text-decoration-none d-flex flex-column align-items-center gap-1" style="font-size:.75rem"><i class="bi bi-facebook fs-4"></i><span>Facebook</span></a>
+                        <a href="https://www.instagram.com/epv_philadelphie_paris_france" target="_blank" class="text-white-50 text-decoration-none d-flex flex-column align-items-center gap-1" style="font-size:.75rem"><i class="bi bi-instagram fs-4"></i><span>Instagram</span></a>
+                        <a href="https://www.youtube.com/@e.p.vphiladelphieparis9228" target="_blank" class="text-white-50 text-decoration-none d-flex flex-column align-items-center gap-1" style="font-size:.75rem"><i class="bi bi-youtube fs-4"></i><span>YouTube</span></a>
+                        <a href="https://www.tiktok.com/@epvphiladelphie?is_from_webapp=1&sender_device=pc" target="_blank" class="text-white-50 text-decoration-none d-flex flex-column align-items-center gap-1" style="font-size:.75rem"><i class="bi bi-tiktok fs-4"></i><span>TikTok</span></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-3">
+            <p class="text-center text-white-50 mb-0" style="font-size:.85rem">&copy; 2026 EPV Philadelphie Paris. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Mentions légales -->
+    <div class="modal fade" id="mentionsLegalesModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+        <div class="modal-header" style="background:#2C3E50"><h5 class="modal-title" style="color:#D4B896">Mentions légales</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body" style="background:#E8D5C4;color:#2C3E50">
+
+            <h5 style="color:#1A1A1A">1. Éditeur du site</h5>
+            <p><strong>Église Protestante Vivante Philadelphie Paris</strong> (EPV Philadelphie)<br>
+            Association cultuelle loi 1901<br>
+            410 clos de la courtine, 93160 Noisy-Le-Grand, France<br>
+            Téléphone : 06 98 87 95 24 / 07 69 82 63 54<br>
+            Email : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a><br>
+            Responsable de publication : Pasteur Vita Ntela Rodrigue</p>
+            <hr>
+            <h5 style="color:#1A1A1A">2. Hébergement</h5>
+            <p>Le site est hébergé par <strong>Netlify</strong><br>
+            GitHub, Inc. — 88 Colin P Kelly Jr Street, San Francisco, CA 94107, États-Unis<br>
+            Site : <a href="https://pages.github.com" style="color:#3A5F8F;" target="_blank">pages.github.com</a></p>
+            <hr>
+            <h5 style="color:#1A1A1A">3. Propriété intellectuelle</h5>
+            <p>L'ensemble des contenus présents sur ce site (textes, images, logos, visuels) sont la propriété exclusive d'EPV Philadelphie Paris ou sont utilisés avec autorisation. Toute reproduction, même partielle, sans accord écrit préalable est strictement interdite.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">4. Limitation de responsabilité</h5>
+            <p>EPV Philadelphie Paris s'efforce de maintenir les informations du site exactes et à jour. Elle ne peut être tenue responsable d'éventuelles erreurs, omissions ou indisponibilités du site.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">5. Droit applicable</h5>
+            <p>Le présent site est soumis au droit français. Tout litige relatif à son utilisation relève de la compétence exclusive des tribunaux français.</p>
+        </div>
+        <div class="modal-footer" style="background:#E8D5C4"><button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button></div>
+    </div></div></div>
+
+    <!-- CGU -->
+    <div class="modal fade" id="cguModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+        <div class="modal-header" style="background:#2C3E50"><h5 class="modal-title" style="color:#D4B896">Conditions Générales d'Utilisation</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body" style="background:#E8D5C4;color:#2C3E50">
+
+            <p style="color:#666;font-size:.9rem"><em>Dernière mise à jour : février 2026</em></p>
+            <h5 style="color:#1A1A1A">1. Objet</h5>
+            <p>Les présentes Conditions Générales d'Utilisation définissent les règles d'accès et d'utilisation du site internet de l'Église EPV Philadelphie Paris, accessible à l'adresse <strong>dodokas.epvphiladelphie.fr</strong>.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">2. Accès au site</h5>
+            <p>Le site est accessible gratuitement à toute personne disposant d'un accès à Internet. EPV Philadelphie Paris se réserve le droit de modifier, suspendre ou interrompre l'accès à tout moment sans préavis.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">3. Utilisation des formulaires</h5>
+            <p>Les formulaires disponibles sur le site (inscription, contact, commande, don) permettent de transmettre des informations à EPV Philadelphie Paris. L'utilisateur s'engage à fournir des informations <strong>exactes, complètes et à jour</strong>. Toute utilisation frauduleuse est strictement interdite et peut entraîner des poursuites.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">4. Responsabilité de l'utilisateur</h5>
+            <p>L'utilisateur s'engage à ne pas porter atteinte à l'image de l'église, à ne pas diffuser de contenu illicite, et à utiliser le site dans le respect des lois françaises en vigueur.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">5. Propriété intellectuelle</h5>
+            <p>Tous les éléments du site sont protégés. Aucune reproduction ou exploitation non autorisée ne peut être effectuée sans accord écrit préalable d'EPV Philadelphie Paris.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">6. Contact</h5>
+            <p>Pour toute question relative aux présentes CGU :<br>
+            <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a> — 06 98 87 95 24</p>
+        </div>
+        <div class="modal-footer" style="background:#E8D5C4"><button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button></div>
+    </div></div></div>
+
+    <!-- CGV -->
+    <div class="modal fade" id="cgvModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+        <div class="modal-header" style="background:#2C3E50"><h5 class="modal-title" style="color:#D4B896">Conditions Générales de Vente</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body" style="background:#E8D5C4;color:#2C3E50">
+
+            <p style="color:#666;font-size:.9rem"><em>Dernière mise à jour : février 2026</em></p>
+            <h5 style="color:#1A1A1A">1. Vendeur</h5>
+            <p><strong>EPV Philadelphie Paris</strong> — Association cultuelle loi 1901<br>
+            410 clos de la courtine, 93160 Noisy-Le-Grand<br>
+            Email : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a> — Tél. : 06 98 87 95 24</p>
+            <hr>
+            <h5 style="color:#1A1A1A">2. Produits</h5>
+            <p>EPV Philadelphie Paris propose à la vente des articles à caractère religieux et pastoral :<br>
+            — <strong>Chemise pastorale</strong> : 15,00 € (remise en main propre) / 19,99 € (Mondial Relay, livraison incluse)<br>
+            — <strong>Bible</strong> : 10,00 € (remise en main propre) / 14,99 € (Mondial Relay, livraison incluse)<br>
+            Les prix sont indiqués en euros (€), toutes taxes comprises.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">3. Commande</h5>
+            <p>Toute commande est passée via le formulaire en ligne. Elle est définitive après réception d'un email de confirmation de notre part. Nous nous réservons le droit d'annuler toute commande en cas de stock insuffisant ou d'anomalie.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">4. Paiement</h5>
+            <p>Le paiement s'effectue en ligne, avant l'envoi de la commande, via :<br>
+            — <strong>PayPal</strong> : paiement sécurisé par lien direct<br>
+            — <strong>Wero</strong> : paiement instantané par lien direct<br>
+            Aucune commande ne sera traitée sans confirmation de paiement.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">5. Livraison</h5>
+            <p><strong>Mondial Relay :</strong> expédition sous 5 à 10 jours ouvrés après confirmation de commande et de paiement. Un numéro de suivi vous sera communiqué par email.<br>
+            <strong>Remise en main propre :</strong> Centre commercial des Arcades, Noisy-le-Grand. Un rendez-vous sera fixé par email ou téléphone après confirmation du paiement.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">6. Droit de rétractation</h5>
+            <p>Conformément à l'article L221-18 du Code de la consommation, vous disposez d'un délai de <strong>14 jours</strong> à compter de la réception pour exercer votre droit de rétractation, sans justification. Pour l'exercer, contactez-nous à : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a></p>
+            <hr>
+            <h5 style="color:#1A1A1A">7. Remboursement</h5>
+            <p>En cas de rétractation acceptée, le remboursement sera effectué dans un délai de <strong>14 jours</strong> suivant la réception du retour, par le même moyen de paiement utilisé.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">8. Réclamations</h5>
+            <p>Toute réclamation doit être adressée à <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a> dans un délai de <strong>7 jours</strong> suivant la réception.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">9. Droit applicable</h5>
+            <p>Les présentes CGV sont soumises au droit français. En cas de litige, les parties s'engagent à rechercher une solution amiable avant tout recours judiciaire.</p>
+        </div>
+        <div class="modal-footer" style="background:#E8D5C4"><button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button></div>
+    </div></div></div>
+
+    <!-- Politique de confidentialité -->
+    <div class="modal fade" id="confidentialiteModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+        <div class="modal-header" style="background:#2C3E50"><h5 class="modal-title" style="color:#D4B896">Politique de confidentialité</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body" style="background:#E8D5C4;color:#2C3E50">
+
+            <p style="color:#666;font-size:.9rem"><em>Dernière mise à jour : février 2026</em></p>
+            <h5 style="color:#1A1A1A">1. Responsable du traitement</h5>
+            <p><strong>EPV Philadelphie Paris</strong><br>
+            410 clos de la courtine, 93160 Noisy-Le-Grand<br>
+            Email : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a></p>
+            <hr>
+            <h5 style="color:#1A1A1A">2. Données collectées</h5>
+            <p>Nous collectons uniquement les données que vous nous transmettez volontairement via nos formulaires :<br>
+            — Nom, prénom, adresse email, numéro de téléphone<br>
+            — Informations nécessaires au traitement de votre demande (inscription, commande, don, rendez-vous pastoral)<br>
+            Aucune donnée n'est collectée à votre insu.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">3. Finalités du traitement</h5>
+            <p>Vos données sont utilisées exclusivement pour :<br>
+            — Traiter vos inscriptions, commandes et dons<br>
+            — Vous contacter en lien avec votre demande<br>
+            — Assurer le suivi pastoral et administratif de l'église</p>
+            <hr>
+            <h5 style="color:#1A1A1A">4. Durée de conservation</h5>
+            <p>Vos données sont conservées <strong>3 ans maximum</strong> à compter de votre dernière interaction, puis supprimées. Les données liées aux commandes peuvent être conservées <strong>5 ans</strong> à des fins comptables.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">5. Partage des données</h5>
+            <p>Vos données ne sont <strong>jamais vendues ni cédées</strong> à des tiers à des fins commerciales. Elles peuvent être partagées avec nos prestataires techniques (hébergement, traitement des formulaires) dans le strict cadre du service rendu.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">6. Vos droits (RGPD)</h5>
+            <p>Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez des droits suivants :<br>
+            — Droit d'accès à vos données personnelles<br>
+            — Droit de rectification<br>
+            — Droit à l'effacement (« droit à l'oubli »)<br>
+            — Droit à la portabilité<br>
+            — Droit d'opposition au traitement<br><br>
+            Pour exercer ces droits : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a></p>
+            <hr>
+            <h5 style="color:#1A1A1A">7. Cookies</h5>
+            <p>Ce site utilise uniquement des cookies techniques nécessaires à son fonctionnement (ex. : sessions Bootstrap). <strong>Aucun cookie publicitaire, de tracking ou de profilage</strong> n'est utilisé.</p>
+        </div>
+        <div class="modal-footer" style="background:#E8D5C4"><button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button></div>
+    </div></div></div>
+    <!-- Modal Chemise Pastorale -->
+    <div class="modal fade" id="chemiseModal" tabindex="-1" style="font-family:'Calibri',Calibri,sans-serif;">
+        <div class="modal-dialog"><div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+            <div class="modal-header" style="background:#2C3E50;">
+                <h5 class="modal-title" style="color:#D4B896;"><i class="bi bi-bag me-2"></i>Commander une chemise pastorale</h5>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form action="https://formsubmit.co/contact@epvphiladelphie.fr" method="POST" onsubmit="return verifierFrais('chemise')">
+                    <input type="hidden" name="_subject" value="Commande Chemise Pastorale">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="mode_livraison_detail" id="chemise-livraison-detail" value="Non sélectionné">
+                    <div class="row g-3">
+                        <div class="col-6"><label class="form-label">Nom *</label><input type="text" class="form-control" name="nom" required></div>
+                        <div class="col-6"><label class="form-label">Prénom *</label><input type="text" class="form-control" name="prenom" required></div>
+                        <div class="col-12">
+                            <label class="form-label">Taille souhaitée *</label>
+                            <select class="form-select" name="taille" required>
+                                <option value="">Choisir une taille…</option>
+                                <option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>XXXL</option>
+                            </select>
+                        </div>
+                        <div class="col-6"><label class="form-label">Téléphone *</label><input type="tel" class="form-control" name="telephone" required></div>
+                        <div class="col-6"><label class="form-label">Email *</label><input type="email" class="form-control" name="email" required></div>
+
+                        <!-- Mode de livraison -->
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Mode de livraison *</label>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="border rounded p-3" id="chemise-relay" style="cursor:pointer;" onclick="selectLivraison('chemise','mondial_relay')">
+                                    <div class="form-check mb-0">
+                                        <input class="form-check-input" type="radio" name="livraison" value="Mondial Relay" id="chemise-relay-radio" required>
+                                        <label class="form-check-label fw-bold" for="chemise-relay-radio" style="cursor:pointer;"><i class="bi bi-truck me-2"></i>Mondial Relay — 19,99 € (15 € + 4,99 € livraison)</label>
+                                    </div>
+                                    <div id="chemise-relay-frais" style="display:none;" class="mt-2">
+                                        <p class="text-muted small mb-2">Paiement total via PayPal : <strong>19,99 €</strong> (article + frais de livraison inclus).<br>Cliquez sur le bouton, payez, puis revenez cocher la case de confirmation.</p>
+                                        <div class="d-flex gap-2 flex-wrap">
+                                            <a href="https://www.paypal.com/paypalme/epvphiladelphie/19.99EUR" target="_blank" class="btn btn-warning btn-sm fw-bold" onclick="ouvrirPaypal('chemise')">
+                                                <i class="bi bi-paypal me-1"></i>Payer 19,99 € via PayPal
+                                            </a>
+                                            <a href="https://wero.fr/p/VOTRE_LIEN_WERO" target="_blank" class="btn btn-sm fw-bold" style="background:#6B2D8B;color:#fff;" onclick="ouvrirPaypal('chemise')">
+                                                <i class="bi bi-phone me-1"></i>Payer 19,99 € via Wero
+                                            </a>
+                                        </div>
+                                        <div id="chemise-confirm-section" style="display:none;" class="mt-2 p-2 border rounded bg-light">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="chemise-paye-check" onchange="confirmerPaiement('chemise', this)">
+                                                <label class="form-check-label small fw-bold" for="chemise-paye-check">J'ai bien effectué le paiement de 19,99 € (PayPal ou Wero)</label>
+                                            </div>
+                                            <div id="chemise-relay-confirme" class="text-success small mt-1" style="display:none;"><i class="bi bi-check-circle me-1"></i>Paiement confirmé ✓</div>
+                                        </div>
+                                        <input type="hidden" name="paiement_effectue" id="chemise-frais-payes" value="non">
+                                    </div>
+                                </div>
+                                <div class="border rounded p-3" id="chemise-main" style="cursor:pointer;" onclick="selectLivraison('chemise','main_propre')">
+                                    <div class="form-check mb-0">
+                                        <input class="form-check-input" type="radio" name="livraison" value="Remise en main propre" id="chemise-main-radio">
+                                        <label class="form-check-label fw-bold" for="chemise-main-radio" style="cursor:pointer;"><i class="bi bi-person-check me-2"></i>Remise en main propre — 15,00 €</label>
+                                    </div>
+                                    <div id="chemise-main-info" style="display:none;" class="mt-2">
+                                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt me-1"></i>Centre commercial des Arcades, Noisy-le-Grand<br>Nous vous contacterons pour convenir d'un rendez-vous.</p>
+                                        <p class="text-muted small mb-2">Paiement en ligne : <strong>15,00 €</strong>. Cliquez sur le bouton, payez, puis cochez la confirmation.</p>
+                                        <div class="d-flex gap-2 flex-wrap">
+                                            <a href="https://www.paypal.com/paypalme/epvphiladelphie/15EUR" target="_blank" class="btn btn-warning btn-sm fw-bold" onclick="ouvrirPaypalMain('chemise')">
+                                                <i class="bi bi-paypal me-1"></i>Payer 15,00 € via PayPal
+                                            </a>
+                                            <a href="https://wero.fr/p/VOTRE_LIEN_WERO" target="_blank" class="btn btn-sm fw-bold" style="background:#6B2D8B;color:#fff;" onclick="ouvrirPaypalMain('chemise')">
+                                                <i class="bi bi-phone me-1"></i>Payer 15,00 € via Wero
+                                            </a>
+                                        </div>
+                                        <div id="chemise-main-confirm" style="display:none;" class="mt-2 p-2 border rounded bg-light">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="chemise-main-check" onchange="confirmerPaiementMain('chemise', this)">
+                                                <label class="form-check-label small fw-bold" for="chemise-main-check">J'ai bien effectué le paiement de 15,00 € (via PayPal ou Wero)</label>
+                                            </div>
+                                            <div id="chemise-main-confirme" class="text-success small mt-1" style="display:none;"><i class="bi bi-check-circle me-1"></i>Paiement confirmé ✓</div>
+                                        </div>
+                                        <input type="hidden" id="chemise-main-payes" value="non">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12"><p class="text-muted small mb-0"><i class="bi bi-info-circle me-1"></i>Contact : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a></p></div>
+                        <div class="col-12 mt-2">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="cgv-chemise" required>
+                                <label class="form-check-label small" for="cgv-chemise">
+                                    J'accepte les <a href="#" data-bs-toggle="modal" data-bs-target="#cgvModal" style="color:#3A5F8F;">Conditions Générales de Vente</a> *
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-grid mt-3"><button type="submit" class="btn btn-primary btn-lg">Envoyer ma commande</button></div>
+                </form>
+            </div>
+        </div></div>
+    </div>
+
+    <!-- Modal Bible -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" style="font-family:'Calibri',Calibri,sans-serif;">
+        <div class="modal-dialog"><div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+            <div class="modal-header" style="background:#2C3E50;">
+                <h5 class="modal-title" style="color:#D4B896;"><i class="bi bi-book me-2"></i>Commander une Bible</h5>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form action="https://formsubmit.co/contact@epvphiladelphie.fr" method="POST" onsubmit="return verifierFrais('bible')">
+                    <input type="hidden" name="_subject" value="Commande Bible">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="mode_livraison_detail" id="bible-livraison-detail" value="Non sélectionné">
+                    <div class="row g-3">
+                        <div class="col-6"><label class="form-label">Nom *</label><input type="text" class="form-control" name="nom" required></div>
+                        <div class="col-6"><label class="form-label">Prénom *</label><input type="text" class="form-control" name="prenom" required></div>
+                        <div class="col-6"><label class="form-label">Téléphone *</label><input type="tel" class="form-control" name="telephone" required></div>
+                        <div class="col-6"><label class="form-label">Email *</label><input type="email" class="form-control" name="email" required></div>
+
+                        <!-- Mode de livraison -->
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Mode de livraison *</label>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="border rounded p-3" id="bible-relay" style="cursor:pointer;" onclick="selectLivraison('bible','mondial_relay')">
+                                    <div class="form-check mb-0">
+                                        <input class="form-check-input" type="radio" name="livraison_bible" value="Mondial Relay" id="bible-relay-radio" required>
+                                        <label class="form-check-label fw-bold" for="bible-relay-radio" style="cursor:pointer;"><i class="bi bi-truck me-2"></i>Mondial Relay — 14,99 € (10 € + 4,99 € livraison)</label>
+                                    </div>
+                                    <div id="bible-relay-frais" style="display:none;" class="mt-2">
+                                        <p class="text-muted small mb-2">Paiement total via PayPal : <strong>14,99 €</strong> (article + frais de livraison inclus).<br>Cliquez sur le bouton, payez, puis revenez cocher la case de confirmation.</p>
+                                        <div class="d-flex gap-2 flex-wrap">
+                                            <a href="https://www.paypal.com/paypalme/epvphiladelphie/14.99EUR" target="_blank" class="btn btn-warning btn-sm fw-bold" onclick="ouvrirPaypal('bible')">
+                                                <i class="bi bi-paypal me-1"></i>Payer 14,99 € via PayPal
+                                            </a>
+                                            <a href="https://wero.fr/p/VOTRE_LIEN_WERO" target="_blank" class="btn btn-sm fw-bold" style="background:#6B2D8B;color:#fff;" onclick="ouvrirPaypal('bible')">
+                                                <i class="bi bi-phone me-1"></i>Payer 14,99 € via Wero
+                                            </a>
+                                        </div>
+                                        <div id="bible-confirm-section" style="display:none;" class="mt-2 p-2 border rounded bg-light">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="bible-paye-check" onchange="confirmerPaiement('bible', this)">
+                                                <label class="form-check-label small fw-bold" for="bible-paye-check">J'ai bien effectué le paiement de 14,99 € (PayPal ou Wero)</label>
+                                            </div>
+                                            <div id="bible-relay-confirme" class="text-success small mt-1" style="display:none;"><i class="bi bi-check-circle me-1"></i>Paiement confirmé ✓</div>
+                                        </div>
+                                        <input type="hidden" name="paiement_effectue" id="bible-frais-payes" value="non">
+                                    </div>
+                                </div>
+                                <div class="border rounded p-3" id="bible-main" style="cursor:pointer;" onclick="selectLivraison('bible','main_propre')">
+                                    <div class="form-check mb-0">
+                                        <input class="form-check-input" type="radio" name="livraison_bible" value="Remise en main propre" id="bible-main-radio">
+                                        <label class="form-check-label fw-bold" for="bible-main-radio" style="cursor:pointer;"><i class="bi bi-person-check me-2"></i>Remise en main propre — 10,00 €</label>
+                                    </div>
+                                    <div id="bible-main-info" style="display:none;" class="mt-2">
+                                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt me-1"></i>Centre commercial des Arcades, Noisy-le-Grand<br>Nous vous contacterons pour convenir d'un rendez-vous.</p>
+                                        <p class="text-muted small mb-2">Paiement en ligne : <strong>10,00 €</strong>. Cliquez sur le bouton, payez, puis cochez la confirmation.</p>
+                                        <div class="d-flex gap-2 flex-wrap">
+                                            <a href="https://www.paypal.com/paypalme/epvphiladelphie/10EUR" target="_blank" class="btn btn-warning btn-sm fw-bold" onclick="ouvrirPaypalMain('bible')">
+                                                <i class="bi bi-paypal me-1"></i>Payer 10,00 € via PayPal
+                                            </a>
+                                            <a href="https://wero.fr/p/VOTRE_LIEN_WERO" target="_blank" class="btn btn-sm fw-bold" style="background:#6B2D8B;color:#fff;" onclick="ouvrirPaypalMain('bible')">
+                                                <i class="bi bi-phone me-1"></i>Payer 10,00 € via Wero
+                                            </a>
+                                        </div>
+                                        <div id="bible-main-confirm" style="display:none;" class="mt-2 p-2 border rounded bg-light">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="bible-main-check" onchange="confirmerPaiementMain('bible', this)">
+                                                <label class="form-check-label small fw-bold" for="bible-main-check">J'ai bien effectué le paiement de 10,00 € (via PayPal ou Wero)</label>
+                                            </div>
+                                            <div id="bible-main-confirme" class="text-success small mt-1" style="display:none;"><i class="bi bi-check-circle me-1"></i>Paiement confirmé ✓</div>
+                                        </div>
+                                        <input type="hidden" id="bible-main-payes" value="non">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12"><p class="text-muted small mb-0"><i class="bi bi-info-circle me-1"></i>Contact : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a></p></div>
+                        <div class="col-12 mt-2">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="cgv-bible" required>
+                                <label class="form-check-label small" for="cgv-bible">
+                                    J'accepte les <a href="#" data-bs-toggle="modal" data-bs-target="#cgvModal" style="color:#3A5F8F;">Conditions Générales de Vente</a> *
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-grid mt-3"><button type="submit" class="btn btn-primary btn-lg">Envoyer ma commande</button></div>
+                </form>
+            </div>
+        </div></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            document.body.classList.add('js-ready');
+            var io = new IntersectionObserver(function(entries) {
+                entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+            }, { threshold: 0.05 });
+            document.querySelectorAll('.anim').forEach(function(el) { io.observe(el); });
+
+            var mobileHero = document.querySelector('.mobile-hero');
+            if (mobileHero) {
+                if (window.innerWidth < 992) mobileHero.style.display = 'flex';
+                window.addEventListener('resize', function() {
+                    mobileHero.style.display = window.innerWidth < 992 ? 'flex' : 'none';
+                });
+            }
+
+            // ── Onglets don ──────────────────────────────────
+            document.querySelectorAll('.don-tab-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.don-tab-btn').forEach(function(b) {
+                        b.classList.remove('btn-primary', 'active');
+                        b.classList.add('btn-outline-primary');
+                    });
+                    this.classList.add('btn-primary', 'active');
+                    this.classList.remove('btn-outline-primary');
+                    document.querySelectorAll('.don-tab-content').forEach(function(c) { c.classList.add('d-none'); });
+                    var tab = document.getElementById('don-' + this.getAttribute('data-tab'));
+                    if (tab) tab.classList.remove('d-none');
+                });
+            });
+
+            // ── Boutons montant ───────────────────────────────
+            document.querySelectorAll('.amount-btn').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var form = this.closest('form');
+                    form.querySelectorAll('.amount-btn').forEach(function(b) {
+                        b.classList.remove('btn-primary');
+                        b.classList.add('btn-outline-primary');
+                    });
+                    this.classList.add('btn-primary');
+                    this.classList.remove('btn-outline-primary');
+                    var amount = this.getAttribute('data-amount');
+                    var perso = form.querySelector('[id$="MontantPerso"]');
+                    if (perso) perso.value = '';
+                    var label = form.querySelector('[id$="MontantLabel"]') || document.getElementById('donMontantLabel');
+                    if (label) label.textContent = amount;
+                });
+            });
+
+            // ── Montant personnalisé ──────────────────────────
+            var perso = document.getElementById('donMontantPerso');
+            if (perso) {
+                perso.addEventListener('input', function() {
+                    var label = document.getElementById('donMontantLabel');
+                    if (label && this.value) label.textContent = this.value;
+                });
+            }
+        });
+
+        // ── Soumission don via FormSubmit ────────────────────
+        function submitDon(event, type) {
+            event.preventDefault();
+            var form = event.target;
+            var data = new FormData(form);
+            var montant = document.getElementById('donMontantPerso') && document.getElementById('donMontantPerso').value
+                ? document.getElementById('donMontantPerso').value
+                : (document.getElementById('donMontantLabel') ? document.getElementById('donMontantLabel').textContent : '');
+            var params = new URLSearchParams();
+            params.append('_subject', 'Don ' + type + ' - ' + montant + '€');
+            params.append('_captcha', 'false');
+            params.append('type_don', type);
+            params.append('montant', montant + '€');
+            for (var pair of data.entries()) { params.append(pair[0], pair[1]); }
+            fetch('https://formsubmit.co/contact@epvphiladelphie.fr', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
+            }).then(function() {
+                alert('Merci pour votre don ! Que Dieu vous bénisse.');
+                form.reset();
+            }).catch(function() {
+                alert('Une erreur est survenue. Veuillez réessayer.');
+            });
+            return false;
+        }
+
+        // ── Livraison commandes ───────────────────────────────
+        function selectLivraison(produit, mode) {
+            ['relay','main'].forEach(function(m) {
+                var el = document.getElementById(produit + '-' + m);
+                if (el) el.style.borderColor = '';
+            });
+            var detail = document.getElementById(produit + '-livraison-detail');
+            if (mode === 'mondial_relay') {
+                var frais = document.getElementById(produit + '-relay-frais');
+                var mainInfo = document.getElementById(produit + '-main-info');
+                if (mainInfo) mainInfo.style.display = 'none';
+                if (frais) frais.style.display = 'block';
+                var el = document.getElementById(produit + '-relay');
+                if (el) el.style.borderColor = '#0d6efd';
+                var radio = document.getElementById(produit + '-relay-radio');
+                if (radio) radio.checked = true;
+                if (detail) detail.value = 'Mondial Relay (paiement PayPal inclus)';
+            } else {
+                var relayFrais = document.getElementById(produit + '-relay-frais');
+                var info = document.getElementById(produit + '-main-info');
+                if (relayFrais) relayFrais.style.display = 'none';
+                if (info) info.style.display = 'block';
+                var el = document.getElementById(produit + '-main');
+                if (el) el.style.borderColor = '#0d6efd';
+                var radio = document.getElementById(produit + '-main-radio');
+                if (radio) radio.checked = true;
+                if (detail) detail.value = 'Remise en main propre – Centre commercial des Arcades, Noisy-le-Grand';
+                // paiement main propre requis aussi
+            }
+        }
+
+        function ouvrirPaypal(produit) {
+            setTimeout(function() {
+                var section = document.getElementById(produit + '-confirm-section');
+                if (section) section.style.display = 'block';
+            }, 3000);
+        }
+
+        function confirmerPaiement(produit, checkbox) {
+            var fraisPaies = document.getElementById(produit + '-frais-payes');
+            var confirme = document.getElementById(produit + '-relay-confirme');
+            if (checkbox.checked) {
+                if (fraisPaies) fraisPaies.value = 'oui';
+                if (confirme) confirme.style.display = 'block';
+            } else {
+                if (fraisPaies) fraisPaies.value = 'non';
+                if (confirme) confirme.style.display = 'none';
+            }
+        }
+
+        function ouvrirPaypalMain(produit) {
+            setTimeout(function() {
+                var section = document.getElementById(produit + '-main-confirm');
+                if (section) section.style.display = 'block';
+            }, 3000);
+        }
+
+        function confirmerPaiementMain(produit, checkbox) {
+            var payes = document.getElementById(produit + '-main-payes');
+            var confirme = document.getElementById(produit + '-main-confirme');
+            if (checkbox.checked) {
+                if (payes) payes.value = 'oui';
+                if (confirme) confirme.style.display = 'block';
+            } else {
+                if (payes) payes.value = 'non';
+                if (confirme) confirme.style.display = 'none';
+            }
+        }
+
+        function verifierFrais(produit) {
+            var relayRadio = document.getElementById(produit + '-relay-radio');
+            var mainRadio = document.getElementById(produit + '-main-radio');
+            if (relayRadio && relayRadio.checked) {
+                var fraisPaies = document.getElementById(produit + '-frais-payes');
+                if (!fraisPaies || fraisPaies.value !== 'oui') {
+                    alert('⚠️ Veuillez d\'abord effectuer le paiement via PayPal et cocher la case de confirmation.');
+                    return false;
+                }
+            }
+            if (mainRadio && mainRadio.checked) {
+                var mainPayes = document.getElementById(produit + '-main-payes');
+                if (!mainPayes || mainPayes.value !== 'oui') {
+                    alert('⚠️ Veuillez d\'abord effectuer le paiement via PayPal et cocher la case de confirmation.');
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // ── Titres au scroll ─────────────────────────────────
+        var titleObs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(e) {
+                if (e.isIntersecting) { e.target.classList.add('visible'); titleObs.unobserve(e.target); }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+        document.querySelectorAll('.title-anim').forEach(function(el) { titleObs.observe(el); });
+    </script>
+</body>
+</html>

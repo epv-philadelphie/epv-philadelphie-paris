@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epv Philadelphie Paris</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts - Bookman Old Style (équivalent) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+
+    <style>
+        /* EPV ANIMATIONS */
+        @keyframes epvDown {0%{opacity:0;transform:translateY(-24px)}100%{opacity:1;transform:none}}
+        @keyframes epvUp   {0%{opacity:0;transform:translateY(24px)} 100%{opacity:1;transform:none}}
+        .pg-title{animation:epvDown .8s ease both}
+        .pg-sub  {animation:epvUp   .8s .25s ease both}
+        /* Scroll-triggered */
+        .a{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+        .a.al{transform:translateX(-28px)}.a.ar{transform:translateX(28px)}.a.az{transform:scale(.93)}
+        .a.on{opacity:1!important;transform:none!important}
+        .a.t1{transition-delay:.07s}.a.t2{transition-delay:.14s}.a.t3{transition-delay:.21s}
+        .a.t4{transition-delay:.28s}.a.t5{transition-delay:.35s}.a.t6{transition-delay:.42s}
+        .a.t7{transition-delay:.49s}.a.t8{transition-delay:.56s}
+        /* Mobile: hero banner sous la navbar */
+        @media(max-width:991px){
+            .mobile-hero{display:flex!important}
+            .navbar-brand.d-lg-none{display:none!important}
+        }
+        @media(min-width:992px){
+            .mobile-hero{display:none!important}
+        }
+    </style>
+    <style>
+        /* Animations scroll */
+        body.js-ready .anim { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+        body.js-ready .anim.zoom-in { transform: scale(.95); }
+        body.js-ready .anim.visible { opacity: 1 !important; transform: none !important; }
+        body.js-ready .anim.d1 { transition-delay: .1s; }
+        body.js-ready .anim.d2 { transition-delay: .2s; }
+        body.js-ready .anim.d3 { transition-delay: .3s; }
+    </style>
+    <style>
+        body.js-ready .anim { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+        body.js-ready .anim.zoom-in { transform: scale(.95); }
+        body.js-ready .anim.visible { opacity: 1 !important; transform: none !important; }
+        body.js-ready .anim.d1 { transition-delay: .1s; }
+        body.js-ready .anim.d2 { transition-delay: .2s; }
+        body.js-ready .anim.d3 { transition-delay: .3s; }
+    </style>
+    <style>
+        /* Animation titres au scroll */
+        .{
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s cubic-bezier(.22,.61,.36,1), transform 0.7s cubic-bezier(.22,.61,.36,1);
+        }
+        ..visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#2C3E50;box-shadow:0 2px 10px rgba(0,0,0,.1)">
+        <div class="container">
+            <!-- Logo desktop -->
+            <a class="navbar-brand d-none d-lg-flex align-items-center" href="index.html">
+                <img src="images/logo-epv.png" alt="Logo" height="70" class="me-3">
+                <div>
+                    <div style="color:#FFFFFF;font-weight:700;font-size:1.4rem;letter-spacing:2px">EPV PHILADELPHIE PARIS</div>
+                    <div style="color:#D4B896;font-size:.9rem;font-style:italic;letter-spacing:1px">Une Église forte commence par des familles enracinées en Christ</div>
+                </div>
+            </a>
+            <!-- Logo mobile (dans la navbar, juste le logo petit) -->
+            <a class="navbar-brand d-lg-none" href="index.html">
+                <img src="images/logo-epv.png" alt="Logo" height="45">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link fw-bold" style="color:#D4B896;font-weight:600" href="index.html">Accueil</a></li>
+<li class="nav-item"><a class="nav-link" style="color:#FFFFFF;font-weight:500" href="rendez-vous.html">Rendez-vous pastoral</a></li>
+<li class="nav-item"><a class="nav-link" style="color:#FFFFFF;font-weight:500" href="medias.html">Médias</a></li>
+<li class="nav-item"><a class="nav-link" style="color:#FFFFFF;font-weight:500" href="boutique.html">Boutique/Soutien</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" style="color:#FFFFFF;font-weight:500">Plus</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="departements.html">Nos départements</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="inscription-ecodim.html">Inscription Ecodim</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="nouveau-venu.html">Inscription nouveaux venus</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero mobile: logo + phrase (visible seulement sur mobile) -->
+    <div class="mobile-hero" style="display:none;background:#2C3E50;padding:1.5rem 1rem 1rem;flex-direction:column;align-items:center;text-align:center;border-bottom:3px solid #D4B896">
+        <img src="images/logo-epv.png" alt="Logo" height="70" class="mb-2">
+        <div style="color:#FFFFFF;font-weight:700;font-size:1.1rem;letter-spacing:1px">EPV PHILADELPHIE PARIS</div>
+        <div style="color:#D4B896;font-size:.85rem;font-style:italic;margin-top:.3rem">Une Église forte commence par des familles enracinées en Christ</div>
+    </div>
+            <!-- Navigation -->
+        <!-- Navigation -->
+            <!-- Navigation Style MFD -->
+    
+                <div class="d-none d-md-block" style="background:linear-gradient(180deg,#2C3E50 0%,#1B3A52 100%);padding:1rem 0;border-bottom:3px solid #D4B896">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6"><p class="mb-0" style="color:#FFF;font-size:.95rem"><i class="bi bi-geo-alt-fill me-2" style="color:#D4B896"></i>410 clos de la courtine, 93160 Noisy-Le-Grand</p></div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-flex justify-content-md-end align-items-center gap-3 flex-wrap">
+                        <span style="color:#FFF;font-size:.95rem" ><i class="bi bi-envelope-fill me-2" style="color:#D4B896"></i><a href="mailto:contact@epvphiladelphie.fr" style="color:#FFFFFF;text-decoration:none;">contact@epvphiladelphie.fr</a></span>
+                        <span style="color:#FFF;font-size:.95rem" ><i class="bi bi-telephone-fill me-2" style="color:#D4B896"></i>06 98 87 95 24</span>
+                        <div class="d-flex gap-2">
+                            <a href="https://www.facebook.com/people/Epv-Philadelphie/100081168060680/#" target="_blank" style="color:#D4B896;font-size:1.2rem"><i class="bi bi-facebook"></i></a>
+                            <a href="https://www.instagram.com/epv_philadelphie_paris_france" target="_blank" style="color:#D4B896;font-size:1.2rem"><i class="bi bi-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@epvphiladelphie?is_from_webapp=1&sender_device=pc" target="_blank" style="color:#D4B896;font-size:1.2rem"><i class="bi bi-tiktok"></i></a>
+                            <a href="https://www.youtube.com/@e.p.vphiladelphieparis9228" target="_blank" style="color:#D4B896;font-size:1.2rem"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo statique slide1 -->
+    <div class="d-flex justify-content-center" style="background-color: #E8D5C4; padding: 20px 0;">
+        <div style="max-width: 900px; width: 100%;">
+            <img src="images/slide1.jpg" class="d-block mx-auto" alt="EPV Philadelphie Paris" style="width:100%;max-width:900px;height:auto;max-height:400px;object-fit:contain;object-position:center center;background:#E8D5C4;display:block;">
+        </div>
+    </div>
+
+    <!-- Section Vision de l'église -->
+    <section class="py-5" style="background-color: #3A5F8F; overflow: hidden;">
+        <div style="color: #FFFFFF;" class="container">
+            <div style="color: #FFFFFF;" class="row align-items-center">
+                <div style="color: #FFFFFF;" class="col-lg-12 text-center">
+                    <div style="color: #FFFFFF;" class="welcome-animation">
+                        <h1 class="title-anim anim epv-pg-title display-5 mb-3" style="color: #FFFFFF;">
+                            <span >Église EPV Philadelphie Paris</span>
+                        </h1>
+                        <div class="decorative-line fade-in-up-delay-1" style="color: #FFFFFF; width: 150px; height: 3px; background: linear-gradient(90deg, transparent, #C4A574, transparent); margin: 30px auto; animation: fadeInUp 1s ease-out 0.3s; animation-fill-mode: both"></div>
+                        
+                        <div class="mb-5 fade-in-up-delay-2" style="color: #FFFFFF; animation: fadeInUp 1s ease-out 0.5s; animation-fill-mode: both">
+                            <h3 class="title-anim anim d2 mb-3 d1" style="color: #FFFFFF;">Notre devise</h3>
+                            <p class="lead" style="color: #FFFFFF; color: #FFFFFF">
+                                <span>« Une Église forte commence par des familles enracinées en Christ »</span>
+                            </p>
+                        </div>
+
+                        <div class="decorative-line fade-in-up-delay-3" style="color: #FFFFFF; width: 100px; height: 2px; background: linear-gradient(90deg, transparent, #C4A574, transparent); margin: 30px auto; animation: fadeInUp 1s ease-out 0.7s; animation-fill-mode: both"></div>
+                        
+                        <div class="fade-in-up-delay-4" style="color: #FFFFFF; animation: fadeInUp 1s ease-out 0.9s; animation-fill-mode: both">
+                            <h3 class="title-anim anim d2 mb-3" style="color: #FFFFFF;">Notre verset biblique clé</h3>
+                            <p class="mb-2" style="color: #FFFFFF; color: #FFFFFF">Matthieu 28:19-20</p>
+                            <p style="color: #FFFFFF;" >
+                                « Allez, faites de toutes les nations des disciples, les baptisant au nom du Père, du Fils et du Saint-Esprit, et enseignez-leur à observer tout ce que je vous ai prescrit. »
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Section Biographie du Pasteur -->
+    <section class="py-5" style="background-color: #E8D5C4;">
+        <div class="container">
+            <h2 class="title-anim anim d1 text-center mb-5" style="color: #1A1A1A;">Notre Pasteur</h2>
+            
+            <div class="row g-4 align-items-center">
+                <!-- Photo à gauche -->
+                <div class="col-lg-6">
+                    <div class="position-relative">
+                        <img src="images/pasteur.JPG" alt="Pasteur Vita Ntela Rodrigue" class="anim zoom-in az img-fluid rounded shadow-lg" style="border-radius: 20px !important; width: 100%; max-width: 480px; object-fit: cover; display: block; margin: 0 auto;">
+                    </div>
+                </div>
+                
+                <!-- Texte à droite -->
+                <div class="col-lg-6">
+                    <div class="ps-lg-4">
+                        <h3 class="title-anim anim d2 mb-4" style="color: #2C3E50;">Pasteur Vita Ntela Rodrigue</h3>
+                        <p  style="color:#2C3E50;">
+                            <span >Le Pasteur Vita Ntela Rodrigue est serviteur de Dieu et pasteur à l'Église EPV Philadelphie Paris, l'une des églises de la grande communauté EPV, basée à Kinshasa et dirigée par l'Apôtre Docteur Alpha Lushima.</span>
+                        </p>
+                        <p  class="mb-3" style="color: #2C3E50;">
+                            <span >Appelé au ministère par la grâce de Dieu, le Pasteur Vita Ntela Rodrigue œuvre avec fidélité à l'annonce de l'Évangile de Jésus-Christ, à l'édification spirituelle des croyants et au développement d'une Église fondée sur l'amour, la sainteté et la vérité biblique. Son ministère est marqué par un profond attachement à la Parole de Dieu, à la prière et à l'accompagnement pastoral.</span>
+                        </p>
+                        <p  class="mb-3" style="color: #2C3E50;">
+                            <span >Engagé dans la vision EPV, il participe activement à la croissance spirituelle de l'Église à Paris, en mettant un accent particulier sur l'enseignement biblique, la restauration des vies, l'unité de l'Église et la transmission des valeurs chrétiennes aux familles et aux jeunes générations.</span>
+                        </p>
+                        <p  style="color: #2C3E50;">
+                            <span >Sur le plan personnel, le Pasteur Vita Ntela Rodrigue est marié à Aliane Mubiala Voka, son soutien fidèle dans le ministère. Ensemble, ils sont parents de trois enfants : Hopenel, Doxa et Daliana, qu'ils élèvent dans la crainte de Dieu et selon les valeurs chrétiennes. Il croit fermement que la famille constitue un pilier essentiel de l'Église et de la société.</span>
+                        </p>
+                        <!-- Bulle Mot du pasteur -->
+                        <div class="position-relative mb-4 d4" style="margin-top: 10px;">
+                            <!-- Bulle principale -->
+                            <div style="
+                                background: linear-gradient(135deg, #ffffff 0%, #f5efe8 100%);
+                                border-radius: 20px 20px 20px 4px;
+                                padding: 24px 28px;
+                                box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+                                border-left: 4px solid #D4B896;
+                                position: relative;
+                            ">
+                                <!-- Icône guillemets -->
+                                <div style="
+                                    position: absolute;
+                                    top: -14px;
+                                    left: 20px;
+                                    background: #D4B896;
+                                    color: white;
+                                    border-radius: 50%;
+                                    width: 36px;
+                                    height: 36px;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: 1.1rem;
+                                ">
+                                    <i class="bi bi-chat-quote-fill"></i>
+                                </div>
+
+                                <p class="mb-2 mt-1" style="color: #1A1A1A; font-style: italic; font-size: 1.05rem; line-height: 1.7;">
+                                    <span >Bien-aimés dans le Seigneur,</span>
+                                </p>
+                                <p class="mb-0" style="color: #2C3E50; font-style: italic; font-size: 1.05rem; line-height: 1.7;">
+                                    <span >C'est avec joie et reconnaissance envers Dieu que je vous souhaite la bienvenue à l'Église EPV Philadelphie Paris. Notre prière est que chacun fasse une rencontre personnelle avec Jésus-Christ et grandisse dans une foi vivante et solide. Que le Seigneur vous bénisse, vous fortifie et vous accompagne dans votre marche avec Lui.</span>
+                                </p>
+
+                                <!-- Signature -->
+                                <div class="mt-3 d-flex align-items-center gap-2" style="border-top: 1px solid #e0d0be; padding-top: 12px;">
+                                    <div style="width: 8px; height: 8px; background: #D4B896; border-radius: 50%;"></div>
+                                    <span style="color: #D4B896; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.5px;" >Pasteur Vita Ntela Rodrigue</span>
+                                </div>
+                            </div>
+
+                            <!-- Petite queue de bulle en bas à gauche -->
+                            <div style="
+                                position: absolute;
+                                bottom: -10px;
+                                left: 30px;
+                                width: 0;
+                                height: 0;
+                                border-left: 12px solid transparent;
+                                border-right: 0px solid transparent;
+                                border-top: 12px solid #f5efe8;
+                                filter: drop-shadow(0 3px 3px rgba(0,0,0,0.08));
+                            "></div>
+                        </div>
+                        
+                        <!-- Bouton sous le texte -->
+                        <div class="d-flex gap-3 d5">
+                            <a href="rendez-vous.html" class="btn btn-primary">
+                                <i class="bi bi-calendar-check me-2"></i>Prendre rendez-vous
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="py-5" style="background-color: #3A5F8F;">
+        <div class="container">
+            <h2 class="title-anim anim d1 text-center mb-5" style="color: #FFFFFF;">Contactez-nous</h2>
+            <div class="row g-4">
+                <!-- Gauche : coordonnées -->
+                <div class="col-lg-6">
+                    <div class="card h-100" style="background-color: rgba(255,255,255,0.95);">
+                        <div class="card-body p-4">
+                            <h4 class="title-anim anim d2 mb-4" style="color: #1A1A1A;">Nos coordonnées</h4>
+                            <h5 class="anim d3" style="color: #1A1A1A;"><i class="bi bi-geo-alt-fill me-2" style="color: #D4B896;"></i>Adresse</h5>
+                            <p  style="color: #2C3E50;">410 clos de la courtine<br>93160 Noisy-Le-Grand, France</p>
+                            <h5 class="anim d3 mt-4" style="color: #1A1A1A;"><i class="bi bi-telephone-fill me-2" style="color: #D4B896;"></i>Téléphone</h5>
+                            <p  style="color: #2C3E50;">
+                                <a href="tel:0698879524" style="color: #3A5F8F; text-decoration: none;">06 98 87 95 24</a><br>
+                                <a href="tel:0769826354" style="color: #3A5F8F; text-decoration: none;">07 69 82 63 54</a>
+                            </p>
+                            <h5 class="anim d3 mt-4" style="color: #1A1A1A;"><i class="bi bi-envelope-fill me-2" style="color: #D4B896;"></i>Email</h5>
+                            <span ><i  style="color:#3A5F8F; font-size:.95rem"></i><a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;text-decoration:none;">contact@epvphiladelphie.fr</a></span>
+                            <h5 class="anim d3 mt-4" style="color: #1A1A1A;"><i class="bi bi-clock-fill me-2" style="color: #D4B896;"></i>Horaires des cultes</h5>
+                            <p  style="color: #2C3E50;">
+                                <strong>Mercredi :</strong> 18h30 – 20h00<br>
+                                <strong>Dimanche :</strong> 09h30 – 12h30<br><br>
+                                <strong><i class="bi bi-whatsapp me-1" style="color:#25D366;"></i>Prière en ligne :</strong><br>
+                                - Tous les matins de 06h00 - 06h40<br>
+                                - Tous les soirs de 21h00 - 22h00
+                            </p>
+                        </div> 
+                    </div>
+                </div>
+                <!-- Droite : onglets message / rappel -->
+                <div class="col-lg-6">
+                    <div class="card h-100" style="background-color: rgba(255,255,255,0.95);">
+                        <div class="card-body p-4">
+                            <ul class="nav nav-tabs mb-4" id="contactTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-message" type="button" role="tab">
+                                        <i class="bi bi-envelope me-2"></i>Envoyer un message
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-rappel" type="button" role="tab">
+                                        <i class="bi bi-telephone me-2"></i>Demande de rappel
+                                    </button>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <!-- Onglet Message -->
+                                <div class="tab-pane fade show active" id="tab-message" role="tabpanel">
+                                    <form>
+                                        <div class="row g-2 mb-3">
+                                            <div class="col-6">
+                                                <label class="form-label" style="color: #1A1A1A;">Nom *</label>
+                                                <input type="text" class="form-control" required>
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label" style="color: #1A1A1A;">Prénom *</label>
+                                                <input type="text" class="form-control" required>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label" style="color: #1A1A1A;">Email *</label>
+                                            <input type="email" class="form-control" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label" style="color: #1A1A1A;">Téléphone</label>
+                                            <input type="tel" class="form-control">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label" style="color: #1A1A1A;">Message *</label>
+                                            <textarea class="form-control" rows="5" required></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-lg w-100" style="background-color: #D4B896; color: #1A1A1A; font-weight: 600;">
+                                            <i class="bi bi-send-fill me-2"></i>Envoyer
+                                        </button>
+                                    </form>
+                                </div>
+                                <!-- Onglet Rappel -->
+                                <div class="tab-pane fade" id="tab-rappel" role="tabpanel">
+                                    <form>
+                                        <div class="row g-2 mb-3">
+                                            <div class="col-6">
+                                                <label class="form-label" style="color: #1A1A1A;">Nom *</label>
+                                                <input type="text" class="form-control" required>
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="form-label" style="color: #1A1A1A;">Prénom *</label>
+                                                <input type="text" class="form-control" required>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label" style="color: #1A1A1A;">Téléphone *</label>
+                                            <input type="tel" class="form-control" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label" style="color: #1A1A1A;">Disponibilité préférée</label>
+                                            <select class="form-select">
+                                                <option value="">Choisir un créneau...</option>
+                                                <option>Matin (9h - 12h)</option>
+                                                <option>Après-midi (14h - 17h)</option>
+                                                <option>Soir (18h - 20h)</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label" style="color: #1A1A1A;">Motif (optionnel)</label>
+                                            <textarea class="form-control" rows="4"></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-lg w-100" style="background-color: #3A5F8F; color: #FFFFFF; font-weight: 600;">
+                                            <i class="bi bi-telephone-fill me-2"></i>Demander un rappel
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <img src="images/logo-epv.png" alt="Logo" height="50" class="mb-2 d-block">
+                    <small class="text-white-50">EPV Philadelphie Paris<br>410 clos de la courtine<br>93160 Noisy-Le-Grand<br><i class="bi bi-telephone-fill me-1"></i>06 98 87 95 24<br><i class="bi bi-envelope-fill me-1"></i><a href="mailto:contact@epvphiladelphie.fr" style="color:rgba(255,255,255,.5);text-decoration:none;">contact@epvphiladelphie.fr</a></small>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="text-white-50 mb-2">Navigation</h6>
+                                                            <ul class="list-unstyled" style="font-size:.9rem">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Accueil</a></li>
+                        <li><a href="rendez-vous.html" class="text-white-50 text-decoration-none">Rendez-vous pastoral</a></li>
+                        <li><a href="medias.html" class="text-white-50 text-decoration-none">Médias</a></li>
+                        <li><a href="boutique.html" class="text-white-50 text-decoration-none">Boutique/Soutien</a></li>
+                        <li><a href="departements.html" class="text-white-50 text-decoration-none">Nos départements</a></li>
+                        <li><a href="inscription-ecodim.html" class="text-white-50 text-decoration-none">Inscription Ecodim</a></li>
+                        <li><a href="nouveau-venu.html" class="text-white-50 text-decoration-none">Inscription nouveaux venus</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="text-white-50 mb-2">Légal</h6>
+                    <ul class="list-unstyled" style="font-size:.9rem">
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-bs-toggle="modal" data-bs-target="#mentionsLegalesModal">Mentions légales</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-bs-toggle="modal" data-bs-target="#cguModal">Conditions générales d'utilisation</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-bs-toggle="modal" data-bs-target="#cgvModal">Conditions générales de vente</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-bs-toggle="modal" data-bs-target="#confidentialiteModal">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="text-white mb-2">Suivez-nous</h6>
+                    <p class="text-white-50 mb-3" style="font-size:.85rem">Restez connectés et suivez nos actualités sur nos réseaux sociaux.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/people/Epv-Philadelphie/100081168060680/#" target="_blank" class="text-white-50 text-decoration-none d-flex flex-column align-items-center gap-1" style="font-size:.75rem"><i class="bi bi-facebook fs-4"></i><span>Facebook</span></a>
+                        <a href="https://www.instagram.com/epv_philadelphie_paris_france" target="_blank" class="text-white-50 text-decoration-none d-flex flex-column align-items-center gap-1" style="font-size:.75rem"><i class="bi bi-instagram fs-4"></i><span>Instagram</span></a>
+                        <a href="https://www.youtube.com/@e.p.vphiladelphieparis9228" target="_blank" class="text-white-50 text-decoration-none d-flex flex-column align-items-center gap-1" style="font-size:.75rem"><i class="bi bi-youtube fs-4"></i><span>YouTube</span></a>
+                        <a href="https://www.tiktok.com/@epvphiladelphie?is_from_webapp=1&sender_device=pc" target="_blank" class="text-white-50 text-decoration-none d-flex flex-column align-items-center gap-1" style="font-size:.75rem"><i class="bi bi-tiktok fs-4"></i><span>TikTok</span></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-3">
+            <p class="text-center text-white-50 mb-0" style="font-size:.85rem">&copy; 2026 EPV Philadelphie Paris. Tous droits réservés.</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            document.body.classList.add('js-ready');
+            var io = new IntersectionObserver(function(entries) {
+                entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+            }, { threshold: 0.05 });
+            document.querySelectorAll('.anim').forEach(function(el) { io.observe(el); });
+            
+            var mobileHero = document.querySelector('.mobile-hero');
+            if (mobileHero) {
+                if (window.innerWidth < 992) mobileHero.style.display = 'flex';
+                window.addEventListener('resize', function() {
+                    mobileHero.style.display = window.innerWidth < 992 ? 'flex' : 'none';
+                });
+            }
+        });
+        // Animation titres au scroll
+        var titleObs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(e) {
+                if (e.isIntersecting) { e.target.classList.add('visible'); titleObs.unobserve(e.target); }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+        document.querySelectorAll('.title-anim').forEach(function(el) { titleObs.observe(el); });
+    </script>
+
+    <!-- Mentions légales -->
+    <div class="modal fade" id="mentionsLegalesModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+        <div class="modal-header" style="background:#2C3E50"><h5 class="modal-title" style="color:#D4B896">Mentions légales</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body" style="background:#E8D5C4;color:#2C3E50">
+
+            <h5 style="color:#1A1A1A">1. Éditeur du site</h5>
+            <p><strong>Église Protestante Vivante Philadelphie Paris</strong> (EPV Philadelphie)<br>
+            Association cultuelle loi 1901<br>
+            410 clos de la courtine, 93160 Noisy-Le-Grand, France<br>
+            Téléphone : 06 98 87 95 24 / 07 69 82 63 54<br>
+            Email : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a><br>
+            Responsable de publication : Pasteur Vita Ntela Rodrigue</p>
+            <hr>
+            <h5 style="color:#1A1A1A">2. Hébergement</h5>
+            <p>Le site est hébergé par <strong>Netlify</strong><br>
+            GitHub, Inc. — 88 Colin P Kelly Jr Street, San Francisco, CA 94107, États-Unis<br>
+            Site : <a href="https://pages.github.com" style="color:#3A5F8F;" target="_blank">pages.github.com</a></p>
+            <hr>
+            <h5 style="color:#1A1A1A">3. Propriété intellectuelle</h5>
+            <p>L'ensemble des contenus présents sur ce site (textes, images, logos, visuels) sont la propriété exclusive d'EPV Philadelphie Paris ou sont utilisés avec autorisation. Toute reproduction, même partielle, sans accord écrit préalable est strictement interdite.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">4. Limitation de responsabilité</h5>
+            <p>EPV Philadelphie Paris s'efforce de maintenir les informations du site exactes et à jour. Elle ne peut être tenue responsable d'éventuelles erreurs, omissions ou indisponibilités du site.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">5. Droit applicable</h5>
+            <p>Le présent site est soumis au droit français. Tout litige relatif à son utilisation relève de la compétence exclusive des tribunaux français.</p>
+        </div>
+        <div class="modal-footer" style="background:#E8D5C4"><button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button></div>
+    </div></div></div>
+    <div class="modal fade" id="cguModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+        <div class="modal-header" style="background:#2C3E50"><h5 class="modal-title" style="color:#D4B896">CGU</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body" style="background:#E8D5C4;color:#2C3E50">
+
+            <p style="color:#666;font-size:.9rem"><em>Dernière mise à jour : février 2026</em></p>
+            <h5 style="color:#1A1A1A">1. Objet</h5>
+            <p>Les présentes Conditions Générales d'Utilisation définissent les règles d'accès et d'utilisation du site internet de l'Église EPV Philadelphie Paris, accessible à l'adresse <strong>dodokas.epvphiladelphie.fr</strong>.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">2. Accès au site</h5>
+            <p>Le site est accessible gratuitement à toute personne disposant d'un accès à Internet. EPV Philadelphie Paris se réserve le droit de modifier, suspendre ou interrompre l'accès à tout moment sans préavis.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">3. Utilisation des formulaires</h5>
+            <p>Les formulaires disponibles sur le site (inscription, contact, commande, don) permettent de transmettre des informations à EPV Philadelphie Paris. L'utilisateur s'engage à fournir des informations <strong>exactes, complètes et à jour</strong>. Toute utilisation frauduleuse est strictement interdite et peut entraîner des poursuites.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">4. Responsabilité de l'utilisateur</h5>
+            <p>L'utilisateur s'engage à ne pas porter atteinte à l'image de l'église, à ne pas diffuser de contenu illicite, et à utiliser le site dans le respect des lois françaises en vigueur.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">5. Propriété intellectuelle</h5>
+            <p>Tous les éléments du site sont protégés. Aucune reproduction ou exploitation non autorisée ne peut être effectuée sans accord écrit préalable d'EPV Philadelphie Paris.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">6. Contact</h5>
+            <p>Pour toute question relative aux présentes CGU :<br>
+            <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a> — 06 98 87 95 24</p>
+        </div>
+        <div class="modal-footer" style="background:#E8D5C4"><button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button></div>
+    </div></div></div>
+    <div class="modal fade" id="cgvModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+        <div class="modal-header" style="background:#2C3E50"><h5 class="modal-title" style="color:#D4B896">CGV</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body" style="background:#E8D5C4;color:#2C3E50">
+
+            <p style="color:#666;font-size:.9rem"><em>Dernière mise à jour : février 2026</em></p>
+            <h5 style="color:#1A1A1A">1. Vendeur</h5>
+            <p><strong>EPV Philadelphie Paris</strong> — Association cultuelle loi 1901<br>
+            410 clos de la courtine, 93160 Noisy-Le-Grand<br>
+            Email : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a> — Tél. : 06 98 87 95 24</p>
+            <hr>
+            <h5 style="color:#1A1A1A">2. Produits</h5>
+            <p>EPV Philadelphie Paris propose à la vente des articles à caractère religieux et pastoral :<br>
+            — <strong>Chemise pastorale</strong> : 15,00 € (remise en main propre) / 19,99 € (Mondial Relay, livraison incluse)<br>
+            — <strong>Bible</strong> : 10,00 € (remise en main propre) / 14,99 € (Mondial Relay, livraison incluse)<br>
+            Les prix sont indiqués en euros (€), toutes taxes comprises.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">3. Commande</h5>
+            <p>Toute commande est passée via le formulaire en ligne. Elle est définitive après réception d'un email de confirmation de notre part. Nous nous réservons le droit d'annuler toute commande en cas de stock insuffisant ou d'anomalie.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">4. Paiement</h5>
+            <p>Le paiement s'effectue en ligne, avant l'envoi de la commande, via :<br>
+            — <strong>PayPal</strong> : paiement sécurisé par lien direct<br>
+            — <strong>Wero</strong> : paiement instantané par lien direct<br>
+            Aucune commande ne sera traitée sans confirmation de paiement.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">5. Livraison</h5>
+            <p><strong>Mondial Relay :</strong> expédition sous 5 à 10 jours ouvrés après confirmation de commande et de paiement. Un numéro de suivi vous sera communiqué par email.<br>
+            <strong>Remise en main propre :</strong> Centre commercial des Arcades, Noisy-le-Grand. Un rendez-vous sera fixé par email ou téléphone après confirmation du paiement.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">6. Droit de rétractation</h5>
+            <p>Conformément à l'article L221-18 du Code de la consommation, vous disposez d'un délai de <strong>14 jours</strong> à compter de la réception pour exercer votre droit de rétractation, sans justification. Pour l'exercer, contactez-nous à : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a></p>
+            <hr>
+            <h5 style="color:#1A1A1A">7. Remboursement</h5>
+            <p>En cas de rétractation acceptée, le remboursement sera effectué dans un délai de <strong>14 jours</strong> suivant la réception du retour, par le même moyen de paiement utilisé.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">8. Réclamations</h5>
+            <p>Toute réclamation doit être adressée à <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a> dans un délai de <strong>7 jours</strong> suivant la réception.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">9. Droit applicable</h5>
+            <p>Les présentes CGV sont soumises au droit français. En cas de litige, les parties s'engagent à rechercher une solution amiable avant tout recours judiciaire.</p>
+        </div>
+        <div class="modal-footer" style="background:#E8D5C4"><button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button></div>
+    </div></div></div>
+    <div class="modal fade" id="confidentialiteModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" style="font-family:'Calibri',Calibri,sans-serif;">
+        <div class="modal-header" style="background:#2C3E50"><h5 class="modal-title" style="color:#D4B896">Politique de confidentialité</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body" style="background:#E8D5C4;color:#2C3E50">
+
+            <p style="color:#666;font-size:.9rem"><em>Dernière mise à jour : février 2026</em></p>
+            <h5 style="color:#1A1A1A">1. Responsable du traitement</h5>
+            <p><strong>EPV Philadelphie Paris</strong><br>
+            410 clos de la courtine, 93160 Noisy-Le-Grand<br>
+            Email : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a></p>
+            <hr>
+            <h5 style="color:#1A1A1A">2. Données collectées</h5>
+            <p>Nous collectons uniquement les données que vous nous transmettez volontairement via nos formulaires :<br>
+            — Nom, prénom, adresse email, numéro de téléphone<br>
+            — Informations nécessaires au traitement de votre demande (inscription, commande, don, rendez-vous pastoral)<br>
+            Aucune donnée n'est collectée à votre insu.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">3. Finalités du traitement</h5>
+            <p>Vos données sont utilisées exclusivement pour :<br>
+            — Traiter vos inscriptions, commandes et dons<br>
+            — Vous contacter en lien avec votre demande<br>
+            — Assurer le suivi pastoral et administratif de l'église</p>
+            <hr>
+            <h5 style="color:#1A1A1A">4. Durée de conservation</h5>
+            <p>Vos données sont conservées <strong>3 ans maximum</strong> à compter de votre dernière interaction, puis supprimées. Les données liées aux commandes peuvent être conservées <strong>5 ans</strong> à des fins comptables.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">5. Partage des données</h5>
+            <p>Vos données ne sont <strong>jamais vendues ni cédées</strong> à des tiers à des fins commerciales. Elles peuvent être partagées avec nos prestataires techniques (hébergement, traitement des formulaires) dans le strict cadre du service rendu.</p>
+            <hr>
+            <h5 style="color:#1A1A1A">6. Vos droits (RGPD)</h5>
+            <p>Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez des droits suivants :<br>
+            — Droit d'accès à vos données personnelles<br>
+            — Droit de rectification<br>
+            — Droit à l'effacement (« droit à l'oubli »)<br>
+            — Droit à la portabilité<br>
+            — Droit d'opposition au traitement<br><br>
+            Pour exercer ces droits : <a href="mailto:contact@epvphiladelphie.fr" style="color:#3A5F8F;">contact@epvphiladelphie.fr</a></p>
+            <hr>
+            <h5 style="color:#1A1A1A">7. Cookies</h5>
+            <p>Ce site utilise uniquement des cookies techniques nécessaires à son fonctionnement (ex. : sessions Bootstrap). <strong>Aucun cookie publicitaire, de tracking ou de profilage</strong> n'est utilisé.</p>
+        </div>
+        <div class="modal-footer" style="background:#E8D5C4"><button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button></div>
+    </div></div></div>
+
+</body>
+</html>
